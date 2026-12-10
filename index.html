@@ -4,26 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eksplorasi 3D Kingdom Animalia: Protostomia &amp; Deuterostomia</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <!-- Three.js r128 via cdnjs -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       --bg-deep: #060d18;
-      --bg-panel: rgba(11, 22, 39, 0.92);
-      --bg-card: rgba(17, 33, 58, 0.72);
-      --bg-card-hover: rgba(24, 46, 80, 0.88);
-      --border-subtle: rgba(94, 162, 235, 0.22);
-      --border-strong: rgba(56, 189, 248, 0.55);
-      --accent-cyan: #38bdf8;
-      --accent-teal: #2dd4bf;
-      --accent-amber: #fbbf24;
-      --accent-rose: #fb7185;
-      --accent-violet: #a78bfa;
-      --text-primary: #f1f5f9;
-      --text-secondary: #b6c8e0;
-      --text-muted: #7d96b8;
+      --bg-panel: rgba(24, 28, 44, 0.96);
+      --bg-card: rgba(34, 40, 62, 0.78);
+      --bg-card-hover: rgba(45, 53, 82, 0.92);
+      --border-subtle: rgba(156, 172, 214, 0.22);
+      --border-strong: rgba(125, 211, 252, 0.5);
+      --accent-cyan: #7dd3fc;
+      --accent-teal: #5eead4;
+      --accent-amber: #fcd34d;
+      --accent-rose: #fda4af;
+      --accent-violet: #c4b5fd;
+      --text-primary: #eef2f7;
+      --text-secondary: #c7d0e2;
+      --text-muted: #93a0ba;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -40,31 +42,36 @@
       height: 100vh;
       overflow: hidden;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg-deep);
+      background: #151826;
       color: var(--text-primary);
       -webkit-font-smoothing: antialiased;
       user-select: none;
     }
 
+    /* Main 3-Row Full-Viewport Shell */
     .app-shell {
       display: flex;
       flex-direction: column;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #0f213d 0%, #060d18 65%);
+      background: #151826;
     }
 
+    /* =========================================
+       1. BLOCK ATAS: HEADER + MODUL + SUBMODUL
+       (Nuansa Colorful Redup & Nyaman di Mata)
+       ========================================= */
     .top-header {
       flex: 0 0 auto;
-      background: linear-gradient(180deg, rgba(10, 20, 36, 0.98) 0%, rgba(8, 16, 30, 0.95) 100%);
-      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(90deg, #1b2436 0%, #262038 35%, #24293b 70%, #1b2934 100%);
+      border-bottom: 1px solid rgba(165, 180, 252, 0.24);
       padding: 8px 14px 7px 14px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       z-index: 30;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 18px rgba(8, 10, 18, 0.48);
     }
 
     .header-row-1 {
@@ -85,11 +92,11 @@
       width: 30px;
       height: 30px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+      background: linear-gradient(135deg, #2b8cbe 0%, #2a9d8f 52%, #c96480 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 14px rgba(14, 165, 233, 0.45);
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.26);
       flex-shrink: 0;
     }
 
@@ -97,7 +104,7 @@
       font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: -0.015em;
-      background: linear-gradient(90deg, #f8fafc 0%, #7dd3fc 55%, #5eead4 100%);
+      background: linear-gradient(90deg, #f1f5f9 0%, #93c5fd 35%, #6ee7b7 68%, #fda4af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -108,11 +115,11 @@
       gap: 7px;
       padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(167, 139, 250, 0.14);
+      border: 1px solid rgba(196, 181, 253, 0.36);
       font-size: 0.74rem;
       font-weight: 600;
-      color: #bae6fd;
+      color: #ddd6fe;
       white-space: nowrap;
     }
 
@@ -120,8 +127,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #2dd4bf;
-      box-shadow: 0 0 8px #2dd4bf;
+      background: #6ee7b7;
+      box-shadow: 0 0 7px rgba(110, 231, 183, 0.7);
       animation: pulseDot 2s infinite;
     }
 
@@ -130,6 +137,7 @@
       50% { opacity: 0.5; transform: scale(0.82); }
     }
 
+    /* Row 2: 6 Main Module Tabs dengan Warna Pastel Redup Berbeda Tiap Modul */
     .module-tabs {
       display: flex;
       gap: 6px;
@@ -147,8 +155,8 @@
       gap: 6px;
       padding: 6px 11px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      background: rgba(15, 29, 52, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(31, 37, 56, 0.8);
       color: var(--text-secondary);
       font-size: 0.76rem;
       font-weight: 600;
@@ -157,18 +165,30 @@
       white-space: nowrap;
     }
 
+    .mod-tab:nth-child(1) { background: rgba(25, 48, 63, 0.82); border-color: rgba(103, 232, 249, 0.28); }
+    .mod-tab:nth-child(2) { background: rgba(56, 33, 49, 0.82); border-color: rgba(253, 164, 175, 0.28); }
+    .mod-tab:nth-child(3) { background: rgba(27, 50, 44, 0.82); border-color: rgba(110, 231, 183, 0.28); }
+    .mod-tab:nth-child(4) { background: rgba(43, 35, 66, 0.82); border-color: rgba(196, 181, 253, 0.28); }
+    .mod-tab:nth-child(5) { background: rgba(56, 44, 29, 0.82); border-color: rgba(252, 211, 77, 0.28); }
+    .mod-tab:nth-child(6) { background: rgba(30, 45, 66, 0.82); border-color: rgba(147, 197, 253, 0.28); }
+
     .mod-tab:hover {
-      background: rgba(24, 48, 84, 0.9);
+      filter: brightness(1.13);
       color: #ffffff;
-      border-color: rgba(56, 189, 248, 0.45);
     }
 
     .mod-tab.active {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(20, 184, 166, 0.24) 100%);
-      border-color: #38bdf8;
       color: #ffffff;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      filter: brightness(1.16);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
+
+    .mod-tab:nth-child(1).active { background: linear-gradient(135deg, rgba(14, 116, 144, 0.68), rgba(15, 118, 110, 0.6)); border-color: #67e8f9; }
+    .mod-tab:nth-child(2).active { background: linear-gradient(135deg, rgba(159, 18, 57, 0.65), rgba(154, 52, 18, 0.56)); border-color: #fda4af; }
+    .mod-tab:nth-child(3).active { background: linear-gradient(135deg, rgba(21, 128, 61, 0.65), rgba(15, 118, 110, 0.56)); border-color: #6ee7b7; }
+    .mod-tab:nth-child(4).active { background: linear-gradient(135deg, rgba(91, 33, 182, 0.65), rgba(67, 56, 202, 0.56)); border-color: #c4b5fd; }
+    .mod-tab:nth-child(5).active { background: linear-gradient(135deg, rgba(146, 64, 14, 0.68), rgba(161, 98, 7, 0.56)); border-color: #fcd34d; }
+    .mod-tab:nth-child(6).active { background: linear-gradient(135deg, rgba(29, 78, 216, 0.65), rgba(14, 116, 144, 0.56)); border-color: #93c5fd; }
 
     .mod-num {
       display: inline-flex;
@@ -177,17 +197,25 @@
       width: 18px;
       height: 18px;
       border-radius: 5px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       font-size: 0.68rem;
       font-weight: 700;
       font-family: 'JetBrains Mono', monospace;
     }
 
+    .mod-tab:nth-child(1) .mod-num { color: #67e8f9; }
+    .mod-tab:nth-child(2) .mod-num { color: #fda4af; }
+    .mod-tab:nth-child(3) .mod-num { color: #6ee7b7; }
+    .mod-tab:nth-child(4) .mod-num { color: #c4b5fd; }
+    .mod-tab:nth-child(5) .mod-num { color: #fcd34d; }
+    .mod-tab:nth-child(6) .mod-num { color: #93c5fd; }
+
     .mod-tab.active .mod-num {
-      background: #38bdf8;
-      color: #041324;
+      background: rgba(255, 255, 255, 0.92);
+      color: #181c2e;
     }
 
+    /* Row 3: Submodule Buttons */
     .submodule-bar {
       display: flex;
       align-items: center;
@@ -202,7 +230,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: #a5b4fc;
       margin-right: 4px;
       white-space: nowrap;
     }
@@ -210,8 +238,8 @@
     .submod-btn {
       padding: 4px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(12, 24, 43, 0.85);
+      border: 1px solid rgba(165, 180, 252, 0.24);
+      background: rgba(33, 38, 60, 0.85);
       color: var(--text-secondary);
       font-size: 0.74rem;
       font-weight: 600;
@@ -221,17 +249,20 @@
     }
 
     .submod-btn:hover {
-      border-color: var(--accent-teal);
+      border-color: #6ee7b7;
       color: #ffffff;
     }
 
     .submod-btn.active {
-      background: linear-gradient(90deg, #0284c7 0%, #0d9488 100%);
-      border-color: #5eead4;
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(13, 148, 136, 0.35);
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.88) 0%, rgba(67, 56, 202, 0.85) 100%);
+      border-color: #99f6e4;
+      color: #f8fafc;
+      box-shadow: 0 2px 8px rgba(20, 184, 166, 0.24);
     }
 
+    /* =========================================
+       2. AREA TENGAH UTAMA (3 KOLOM)
+       ========================================= */
     .main-workspace {
       flex: 1 1 auto;
       display: flex;
@@ -240,11 +271,12 @@
       position: relative;
     }
 
+    /* Panel Kiri: Kontrol Animasi (Palet Sage-Teal & Plum Redup) */
     .left-panel {
       width: 268px;
       flex: 0 0 268px;
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(25, 36, 48, 0.96) 0%, rgba(29, 30, 48, 0.96) 100%);
+      border-right: 1px solid rgba(110, 231, 183, 0.22);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
@@ -258,21 +290,30 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-cyan);
+      color: #6ee7b7;
       display: flex;
       align-items: center;
       gap: 6px;
       margin-bottom: 4px;
     }
 
+    #dynamic-controls-wrapper .panel-section-title {
+      color: #fcd34d;
+    }
+
     .control-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background: rgba(33, 46, 62, 0.78);
+      border: 1px solid rgba(110, 231, 183, 0.2);
       border-radius: var(--radius-md);
       padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 9px;
+    }
+
+    #dynamic-controls-wrapper .control-card {
+      background: rgba(46, 39, 59, 0.78);
+      border-color: rgba(252, 211, 77, 0.24);
     }
 
     .btn-row {
@@ -288,8 +329,8 @@
       gap: 6px;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 31, 56, 0.9);
+      border: 1px solid rgba(165, 180, 252, 0.28);
+      background: rgba(39, 48, 72, 0.88);
       color: var(--text-primary);
       font-size: 0.76rem;
       font-weight: 600;
@@ -298,19 +339,19 @@
     }
 
     .ctrl-btn:hover {
-      background: rgba(28, 55, 96, 0.95);
-      border-color: var(--accent-cyan);
+      background: rgba(53, 66, 98, 0.95);
+      border-color: #93c5fd;
     }
 
     .ctrl-btn.primary {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      border-color: #7dd3fc;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.85), rgba(2, 132, 199, 0.85));
+      border-color: #99f6e4;
       color: #ffffff;
     }
 
     .ctrl-btn.primary.paused {
-      background: linear-gradient(135deg, #b45309, #d97706);
-      border-color: #fcd34d;
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.85), rgba(190, 24, 93, 0.8));
+      border-color: #fde68a;
     }
 
     .toggle-row {
@@ -320,14 +361,14 @@
       gap: 8px;
       padding: 5px 7px;
       border-radius: var(--radius-sm);
-      background: rgba(9, 18, 33, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(24, 32, 49, 0.66);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       cursor: pointer;
       transition: border-color 0.2s;
     }
 
     .toggle-row:hover {
-      border-color: rgba(56, 189, 248, 0.38);
+      border-color: rgba(110, 231, 183, 0.42);
     }
 
     .toggle-label {
@@ -340,7 +381,7 @@
       position: relative;
       width: 36px;
       height: 20px;
-      background: #1e293b;
+      background: #273047;
       border-radius: 999px;
       border: 1px solid rgba(148, 163, 184, 0.35);
       transition: background 0.2s;
@@ -360,16 +401,17 @@
     }
 
     .switch.on {
-      background: rgba(14, 165, 233, 0.45);
-      border-color: #38bdf8;
+      background: rgba(45, 212, 191, 0.36);
+      border-color: #5eead4;
     }
 
     .switch.on::after {
       transform: translateX(16px);
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
+      background: #5eead4;
+      box-shadow: 0 0 6px rgba(94, 234, 212, 0.65);
     }
 
+    /* Sliders */
     .slider-group {
       display: flex;
       flex-direction: column;
@@ -388,9 +430,9 @@
     .slider-val {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.73rem;
-      color: var(--accent-teal);
+      color: #fde68a;
       font-weight: 600;
-      background: rgba(45, 212, 191, 0.12);
+      background: rgba(251, 191, 36, 0.14);
       padding: 1px 6px;
       border-radius: 5px;
     }
@@ -400,8 +442,8 @@
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: rgba(30, 41, 59, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(34, 43, 66, 0.95);
+      border: 1px solid rgba(165, 180, 252, 0.24);
       outline: none;
       cursor: pointer;
     }
@@ -411,12 +453,13 @@
       width: 15px;
       height: 15px;
       border-radius: 50%;
-      background: #38bdf8;
-      border: 2px solid #e0f2fe;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      background: #6ee7b7;
+      border: 2px solid #ecfdf5;
+      box-shadow: 0 0 6px rgba(110, 231, 183, 0.6);
       cursor: pointer;
     }
 
+    /* Mode Selector Pills inside Left Panel */
     .mode-pills {
       display: flex;
       flex-direction: column;
@@ -428,8 +471,8 @@
       text-align: left;
       padding: 7px 9px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background: rgba(10, 21, 39, 0.75);
+      border: 1px solid rgba(196, 181, 253, 0.22);
+      background: rgba(30, 28, 48, 0.82);
       color: var(--text-secondary);
       font-size: 0.75rem;
       font-weight: 600;
@@ -441,27 +484,31 @@
     }
 
     .mode-pill-btn:hover {
-      border-color: var(--accent-cyan);
+      border-color: #fda4af;
       color: #fff;
     }
 
     .mode-pill-btn.active {
-      background: rgba(14, 165, 233, 0.22);
-      border-color: #38bdf8;
+      background: linear-gradient(90deg, rgba(190, 24, 93, 0.34), rgba(109, 40, 217, 0.3));
+      border-color: #fda4af;
       color: #ffffff;
-      box-shadow: inset 3px 0 0 #38bdf8;
+      box-shadow: inset 3px 0 0 #fda4af;
     }
 
     .hint-box {
       font-size: 0.7rem;
       line-height: 1.45;
-      color: var(--text-muted);
-      background: rgba(8, 17, 31, 0.65);
-      border: 1px dashed rgba(148, 163, 184, 0.22);
+      color: #a5b4fc;
+      background: rgba(31, 33, 54, 0.74);
+      border: 1px dashed rgba(165, 180, 252, 0.26);
       border-radius: var(--radius-sm);
       padding: 7px 9px;
     }
 
+    /* =========================================
+       BLOCK TENGAH: CANVAS 3D + LABEL + WIDGET FOTO
+       (TETAP TAJAM, CERAH & KONTRAS TINGGI)
+       ========================================= */
     .center-viewport {
       flex: 1 1 auto;
       position: relative;
@@ -497,9 +544,9 @@
 
     .hud-pill {
       pointer-events: auto;
-      background: rgba(8, 17, 31, 0.76);
+      background: rgba(8, 17, 31, 0.78);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 0.73rem;
@@ -511,13 +558,13 @@
     }
 
     .hud-controls-hint {
-      background: rgba(8, 17, 31, 0.68);
+      background: rgba(8, 17, 31, 0.7);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 999px;
       padding: 4px 10px;
       font-size: 0.69rem;
-      color: var(--text-muted);
+      color: #94a3b8;
     }
 
     #label-overlay {
@@ -540,7 +587,7 @@
       transform: translate(-50%, -50%);
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(7, 15, 29, 0.88);
+      background: rgba(7, 15, 29, 0.9);
       border: 1.5px solid var(--pin-color, #38bdf8);
       color: #f8fafc;
       font-size: 0.69rem;
@@ -687,21 +734,25 @@
 
     .specimen-common {
       font-size: 0.69rem;
-      color: var(--accent-cyan);
+      color: #38bdf8;
       font-weight: 500;
     }
 
     .specimen-habitat {
       font-size: 0.67rem;
-      color: var(--text-muted);
+      color: #7d96b8;
       line-height: 1.3;
     }
 
+    /* =========================================
+       PANEL KANAN: PENJELASAN KONSEP
+       (Kartu Berwarna-warni Redup / Pastel)
+       ========================================= */
     .right-panel {
       width: 340px;
       flex: 0 0 340px;
-      background: var(--bg-panel);
-      border-left: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(29, 27, 45, 0.96) 0%, rgba(23, 32, 46, 0.96) 100%);
+      border-left: 1px solid rgba(196, 181, 253, 0.22);
       overflow-y: auto;
       padding: 13px 14px;
       display: flex;
@@ -719,20 +770,50 @@
 
     .concept-subtitle {
       font-size: 0.73rem;
-      color: var(--accent-teal);
+      color: #fda4af;
       font-weight: 600;
       margin-top: 2px;
     }
 
     .info-block {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background: rgba(34, 37, 59, 0.78);
+      border: 1px solid rgba(165, 180, 252, 0.22);
       border-radius: var(--radius-md);
       padding: 10px 11px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
+
+    .info-block:nth-of-type(1) {
+      background: rgba(26, 45, 59, 0.78);
+      border-color: rgba(103, 232, 249, 0.26);
+    }
+    .info-block:nth-of-type(1) h4 { color: #67e8f9; }
+
+    .info-block:nth-of-type(2) {
+      background: rgba(47, 32, 50, 0.78);
+      border-color: rgba(253, 164, 175, 0.26);
+    }
+    .info-block:nth-of-type(2) h4 { color: #fda4af; }
+
+    .info-block:nth-of-type(3) {
+      background: rgba(27, 47, 43, 0.78);
+      border-color: rgba(110, 231, 183, 0.26);
+    }
+    .info-block:nth-of-type(3) h4 { color: #6ee7b7; }
+
+    .info-block:nth-of-type(4) {
+      background: rgba(49, 41, 29, 0.78);
+      border-color: rgba(252, 211, 77, 0.26);
+    }
+    .info-block:nth-of-type(4) h4 { color: #fcd34d; }
+
+    .info-block:nth-of-type(5) {
+      background: rgba(39, 33, 61, 0.78);
+      border-color: rgba(196, 181, 253, 0.26);
+    }
+    .info-block:nth-of-type(5) h4 { color: #c4b5fd; }
 
     .info-block h4 {
       font-size: 0.72rem;
@@ -763,8 +844,8 @@
       gap: 8px;
       padding: 6px 8px;
       border-radius: var(--radius-sm);
-      background: rgba(8, 17, 31, 0.58);
-      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(22, 24, 40, 0.64);
+      border: 1px solid rgba(165, 180, 252, 0.14);
     }
 
     .struct-swatch {
@@ -796,15 +877,15 @@
 
     .taxo-table th, .taxo-table td {
       padding: 5px 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      border-bottom: 1px solid rgba(165, 180, 252, 0.16);
       text-align: left;
       vertical-align: top;
     }
 
     .taxo-table th {
-      color: #7dd3fc;
+      color: #fde68a;
       font-weight: 700;
-      background: rgba(14, 165, 233, 0.1);
+      background: rgba(251, 191, 36, 0.12);
     }
 
     .taxo-table td {
@@ -812,9 +893,9 @@
     }
 
     .active-focus-banner {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(20, 184, 166, 0.16) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      border-left: 3.5px solid #38bdf8;
+      background: linear-gradient(135deg, rgba(157, 23, 77, 0.28) 0%, rgba(91, 33, 182, 0.24) 100%);
+      border: 1px solid rgba(253, 164, 175, 0.48);
+      border-left: 3.5px solid #fda4af;
       border-radius: var(--radius-md);
       padding: 9px 11px;
       display: flex;
@@ -827,7 +908,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.07em;
-      color: #5eead4;
+      color: #fde68a;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -842,13 +923,16 @@
     .active-focus-desc {
       font-size: 0.74rem;
       line-height: 1.48;
-      color: #e0f2fe;
+      color: #fce7f3;
     }
 
+    /* =========================================
+       3. BLOCK BAWAH HORIZONTAL + FOOTER IDENTITAS
+       ========================================= */
     .bottom-bar {
       flex: 0 0 auto;
-      background: linear-gradient(180deg, rgba(9, 19, 35, 0.96) 0%, rgba(5, 11, 22, 0.99) 100%);
-      border-top: 1px solid var(--border-subtle);
+      background: linear-gradient(90deg, #1b2436 0%, #262038 50%, #1b2934 100%);
+      border-top: 1px solid rgba(165, 180, 252, 0.24);
       padding: 7px 14px 5px 14px;
       display: flex;
       flex-direction: column;
@@ -863,8 +947,8 @@
     }
 
     .bottom-chip {
-      background: rgba(15, 30, 54, 0.78);
-      border: 1px solid rgba(94, 162, 235, 0.22);
+      background: rgba(31, 37, 58, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       border-radius: var(--radius-sm);
       padding: 5px 9px;
       display: flex;
@@ -872,6 +956,18 @@
       gap: 2px;
       min-width: 0;
     }
+
+    .bottom-chip:nth-child(1) { background: rgba(24, 46, 58, 0.85); border-color: rgba(103, 232, 249, 0.28); }
+    .bottom-chip:nth-child(1) .chip-kicker { color: #67e8f9; }
+
+    .bottom-chip:nth-child(2) { background: rgba(48, 30, 46, 0.85); border-color: rgba(253, 164, 175, 0.28); }
+    .bottom-chip:nth-child(2) .chip-kicker { color: #fda4af; }
+
+    .bottom-chip:nth-child(3) { background: rgba(26, 47, 41, 0.85); border-color: rgba(110, 231, 183, 0.28); }
+    .bottom-chip:nth-child(3) .chip-kicker { color: #6ee7b7; }
+
+    .bottom-chip:nth-child(4) { background: rgba(47, 39, 27, 0.85); border-color: rgba(252, 211, 77, 0.28); }
+    .bottom-chip:nth-child(4) .chip-kicker { color: #fcd34d; }
 
     .chip-kicker {
       font-size: 0.64rem;
@@ -895,25 +991,27 @@
       font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.03em;
-      color: rgba(125, 185, 232, 0.78);
+      color: rgba(196, 181, 253, 0.84);
       padding-top: 1px;
     }
 
+    /* Custom Scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: rgba(6, 13, 24, 0.6);
+      background: rgba(20, 23, 36, 0.6);
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(56, 189, 248, 0.32);
+      background: rgba(165, 180, 252, 0.32);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(56, 189, 248, 0.55);
+      background: rgba(165, 180, 252, 0.55);
     }
 
+    /* Responsive adjustments for smaller screens */
     @media (max-width: 1080px) {
       .left-panel { width: 235px; flex-basis: 235px; }
       .right-panel { width: 290px; flex-basis: 290px; }
@@ -932,6 +1030,9 @@
 </head>
 <body>
   <div class="app-shell">
+    <!-- ===================================================
+         BLOCK ATAS: HEADER + 6 MODUL UTAMA + SUBMODUL
+         =================================================== -->
     <header class="top-header">
       <div class="header-row-1">
         <div class="brand-title-wrap">
@@ -950,11 +1051,18 @@
         </div>
       </div>
 
+      <!-- Baris 2: 6 Tab Modul Utama -->
       <nav class="module-tabs" id="module-tabs" aria-label="Navigasi Modul Utama"></nav>
+
+      <!-- Baris 3: Submenu Submodul Aktif -->
       <div class="submodule-bar" id="submodule-bar" aria-label="Navigasi Submodul"></div>
     </header>
 
+    <!-- ===================================================
+         AREA TENGAH UTAMA (3 KOLOM)
+         =================================================== -->
     <main class="main-workspace">
+      <!-- KOLOM KIRI: KONTROL ANIMASI -->
       <aside class="left-panel" id="left-panel">
         <div>
           <div class="panel-section-title">
@@ -996,6 +1104,7 @@
           </div>
         </div>
 
+        <!-- Kontrol Spesifik Submodul (Dirender Dinamis) -->
         <div id="dynamic-controls-wrapper"></div>
 
         <div class="hint-box">
@@ -1003,9 +1112,11 @@
         </div>
       </aside>
 
+      <!-- KOLOM TENGAH: CANVAS WEBGL 3D + LABEL + WIDGET SPESIMEN -->
       <section class="center-viewport" id="center-viewport">
         <div id="three-canvas-container"></div>
 
+        <!-- Overlay HUD Atas -->
         <div class="viewport-hud-top">
           <div class="hud-pill" id="viewport-mode-pill">
             <span style="color:#38bdf8;">●</span>
@@ -1014,11 +1125,13 @@
           <div class="hud-controls-hint">Drag: Rotasi • Scroll: Zoom • Klik Kanan: Pan</div>
         </div>
 
+        <!-- Overlay Label Anatomi 3D-ke-2D -->
         <div id="label-overlay">
           <svg id="label-svg"></svg>
           <div id="label-pills-container"></div>
         </div>
 
+        <!-- Widget Foto Spesimen Makroskopis / Sub-Makro (Pojok Kiri Bawah) -->
         <div class="specimen-widget" id="specimen-widget">
           <div class="specimen-header" id="specimen-header-toggle">
             <span class="specimen-header-title">
@@ -1044,22 +1157,33 @@
         </div>
       </section>
 
+      <!-- KOLOM KANAN: PENJELASAN KONSEP ILMIAH -->
       <aside class="right-panel" id="right-panel"></aside>
     </main>
 
+    <!-- ===================================================
+         BLOCK BAWAH HORIZONTAL + CATATAN KAKI IDENTITAS
+         =================================================== -->
     <footer class="bottom-bar">
       <div class="bottom-cards-row" id="bottom-cards-row"></div>
       <div class="identity-footer">
-        Eksplorasi 3D Kingdom Animalia: Protostomia &amp; Deuterostomia - Zulaikah - Eko
+        Eksplorasi 3D Kingdom Animalia: Protostomia &amp; Deuterostomia - Zulaikah - MTsN 7 Madiun
       </div>
     </footer>
   </div>
 
   <script>
+    /* ============================================================================
+       HELPER URL FOTO ASLI WIKIMEDIA COMMONS (SPECIAL:FILEPATH)
+       ============================================================================ */
     function wikiPhoto(filename) {
       return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(filename) + '?width=520';
     }
 
+    /* ============================================================================
+       DATA MATERI BIOLOGI LENGKAP (BAB 30 & BAB 31)
+       6 MODUL UTAMA & 14 SUBMODUL INTERAKTIF + FOTO & PENJELASAN SPESIFIK PER MODE
+       ============================================================================ */
     const MODULES_DATA = [
       {
         id: 'tab1',
@@ -1801,6 +1925,9 @@
       }
     ];
 
+    /* ============================================================================
+       GLOBAL APPLICATION STATE
+       ============================================================================ */
     const APP_STATE = {
       activeTabIndex: 0,
       activeSubId: '1.1',
@@ -1822,6 +1949,9 @@
       specimenMinimized: false
     };
 
+    /* ============================================================================
+       THREE.JS ENGINE, ORBIT CONTROLLER & HYPERREALISTIC MATERIAL TOOLKIT
+       ============================================================================ */
     let renderer, scene, camera, sceneGroup, envMapTexture;
     let animationTime = 0;
     let lastFrameTime = 0;
@@ -1854,8 +1984,14 @@
 
     function initThreeEngine() {
       const container = document.getElementById('three-canvas-container');
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || window.innerHeight;
+      const w = container.clientWidth || window.innerWidth || 800;
+      const h = container.clientHeight || window.innerHeight || 600;
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x081324, 0.018);
+
+      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
+      camera.position.set(0, 3.5, 9.2);
 
       renderer = new THREE.WebGLRenderer({
         antialias: true,
@@ -1865,35 +2001,34 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(w, h);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      renderer.toneMappingExposure = 0.92;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.outputEncoding = THREE.sRGBEncoding;
       container.appendChild(renderer.domElement);
 
-      scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x081324, 0.018);
+      try {
+        envMapTexture = buildProceduralEnvMap(renderer);
+        scene.environment = envMapTexture;
+      } catch (e) {
+        console.warn('Environment map fallback active:', e);
+      }
 
-      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
-
-      envMapTexture = buildProceduralEnvMap(renderer);
-      scene.environment = envMapTexture;
-
-      const hemiLight = new THREE.HemisphereLight(0xbbe6ff, 0x10203a, 0.85);
+      const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.56);
       scene.add(hemiLight);
 
-      const keyLight = new THREE.DirectionalLight(0xfff5e8, 1.55);
+      const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.05);
       keyLight.position.set(7, 11, 8);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.set(1024, 1024);
       keyLight.shadow.bias = -0.0005;
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0x7dd3fc, 0.72);
+      const fillLight = new THREE.DirectionalLight(0x60a5fa, 0.42);
       fillLight.position.set(-9, 4, 6);
       scene.add(fillLight);
 
-      const rimLight = new THREE.DirectionalLight(0x5eead4, 0.95);
+      const rimLight = new THREE.DirectionalLight(0x2dd4bf, 0.48);
       rimLight.position.set(0, 6, -10);
       scene.add(rimLight);
 
@@ -2042,6 +2177,9 @@
       renderer.setSize(w, h);
     }
 
+    /* ============================================================================
+       PROCEDURAL ORGANIC TEXTURE GENERATOR & COLOR-MATCHED OUTLINE MESH HELPER
+       ============================================================================ */
     function getOrganicTextures(type, hexColor) {
       const key = `${type}_${hexColor}`;
       if (textureCache.has(key)) return textureCache.get(key);
@@ -2148,16 +2286,25 @@
 
     function createBioMaterial(hexColor, options = {}) {
       const texType = options.texType || 'tissue';
-      const tex = getOrganicTextures(texType, hexColor);
+      // Redam warna yang terlalu putih/terang agar tidak silau (overexposed) pada permukaan doff
+      const baseCol = new THREE.Color(hexColor);
+      const hsl = {};
+      baseCol.getHSL(hsl);
+      if (hsl.l > 0.62) {
+        baseCol.setHSL(hsl.h, Math.min(1, hsl.s * 1.12), 0.52 + (hsl.l - 0.62) * 0.32);
+      }
+
+      const tex = getOrganicTextures(texType, '#' + baseCol.getHexString());
       const mat = new THREE.MeshPhysicalMaterial({
-        color: new THREE.Color(hexColor),
+        color: baseCol,
         map: tex.map,
         bumpMap: tex.bumpMap,
-        bumpScale: options.bumpScale !== undefined ? options.bumpScale : 0.045,
-        roughness: options.roughness !== undefined ? options.roughness : 0.34,
-        metalness: options.metalness !== undefined ? options.metalness : 0.05,
-        clearcoat: options.clearcoat !== undefined ? options.clearcoat : 0.65,
-        clearcoatRoughness: options.clearcoatRoughness !== undefined ? options.clearcoatRoughness : 0.22,
+        bumpScale: options.bumpScale !== undefined ? options.bumpScale : 0.055,
+        roughness: options.roughness !== undefined ? options.roughness : 0.82,
+        metalness: options.metalness !== undefined ? options.metalness : 0.02,
+        clearcoat: options.clearcoat !== undefined ? options.clearcoat : 0.05,
+        clearcoatRoughness: options.clearcoatRoughness !== undefined ? options.clearcoatRoughness : 0.88,
+        envMapIntensity: options.envMapIntensity !== undefined ? options.envMapIntensity : 0.25,
         transparent: Boolean(options.transparent),
         opacity: options.opacity !== undefined ? options.opacity : 1.0,
         side: options.doubleSide ? THREE.DoubleSide : THREE.FrontSide
@@ -2178,14 +2325,14 @@
       const baseCol = material.color ? material.color.clone() : new THREE.Color(0x38bdf8);
       const outlineCol = options.outlineColor
         ? new THREE.Color(options.outlineColor)
-        : baseCol.clone().lerp(new THREE.Color(0xffffff), 0.42);
+        : baseCol.clone().lerp(new THREE.Color(0xe2e8f0), 0.2);
 
-      const thickness = options.outlineThickness !== undefined ? options.outlineThickness : 0.045;
+      const thickness = options.outlineThickness !== undefined ? options.outlineThickness : 0.036;
       const outlineMat = new THREE.MeshBasicMaterial({
         color: outlineCol,
         side: THREE.BackSide,
         transparent: true,
-        opacity: options.outlineOpacity !== undefined ? options.outlineOpacity : 0.78,
+        opacity: options.outlineOpacity !== undefined ? options.outlineOpacity : 0.48,
         depthWrite: false
       });
 
@@ -2213,8 +2360,61 @@
       return mesh;
     }
 
-    function registerPin(targetOrVec, title, color) {
-      activePins.push({ target: targetOrVec, title, color });
+    // Helper mata organik realistis (sklera, iris berwarna, pupil & kilau kornea)
+    function addRealisticEye(parent, pos, radius = 0.16, irisHex = '#f59e0b', lookDir = null) {
+      const eyeGroup = new THREE.Group();
+      eyeGroup.position.set(pos[0], pos[1], pos[2]);
+      parent.add(eyeGroup);
+
+      const scleraMat = createBioMaterial('#e2e8f0', { texType: 'shell', roughness: 0.45 });
+      const irisMat = createBioMaterial(irisHex, { texType: 'tissue', roughness: 0.55 });
+      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x050811 });
+
+      const sclera = new THREE.Mesh(new THREE.SphereGeometry(radius, 18, 16), scleraMat);
+      eyeGroup.add(sclera);
+
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.68, 16, 14), irisMat);
+      iris.position.set(0, 0, radius * 0.45);
+      eyeGroup.add(iris);
+
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.38, 14, 12), pupilMat);
+      pupil.position.set(0, 0, radius * 0.74);
+      eyeGroup.add(pupil);
+
+      if (lookDir) {
+        eyeGroup.lookAt(pos[0] + lookDir[0], pos[1] + lookDir[1], pos[2] + lookDir[2]);
+      }
+      return eyeGroup;
+    }
+
+    // Helper ekstrusi sirip/paruh/tengkorak pipih bertepi halus
+    function createExtrudedMesh(parent, shapePoints, depth, bevel, material, options = {}) {
+      const shape = new THREE.Shape();
+      shape.moveTo(shapePoints[0][0], shapePoints[0][1]);
+      for (let i = 1; i < shapePoints.length; i++) {
+        shape.lineTo(shapePoints[i][0], shapePoints[i][1]);
+      }
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: depth,
+        bevelEnabled: bevel > 0,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 3,
+        curveSegments: 16
+      });
+      geo.center();
+      return addOutlinedMesh(parent, geo, material, options);
+    }
+
+    // Helper tubuh fusiform/hidrodinamis dari kurva profil (LatheGeometry)
+    function createFusiformBody(parent, profilePoints, scaleVec, material, options = {}) {
+      const pts = profilePoints.map(([r, y]) => new THREE.Vector2(Math.max(0.001, r), y));
+      const geo = new THREE.LatheGeometry(pts, 32);
+      geo.rotateZ(Math.PI / 2); // Orientasi kepala di -X, ekor di +X
+      geo.scale(scaleVec[0], scaleVec[1], scaleVec[2]);
+      return addOutlinedMesh(parent, geo, material, options);
     }
 
     function attachPin(parentObj, localOffset, title, color, pinList = activePins) {
@@ -2259,6 +2459,10 @@
         mat.needsUpdate = true;
       });
     }
+
+    /* ============================================================================
+       BUILDERS FOR ALL 14 INTERACTIVE 3D SUBMODULES
+       ============================================================================ */
 
     function buildSubmodule1_1() {
       setCameraView(0.25, 1.12, 10.5);
@@ -2334,7 +2538,6 @@
       setCameraView(0.4, 1.15, 9.4);
       const segCount = 12;
       const segments = [];
-      const fluidCores = [];
 
       const circMat = createBioMaterial('#f97316', { texType: 'muscle', cutawayTarget: true });
       const longMat = createBioMaterial('#dc2626', { texType: 'muscle' });
@@ -2382,7 +2585,6 @@
         if (i === 9) pinSeta = seta;
 
         segments.push({ group: segGroup, baseX, index: i });
-        fluidCores.push(fluid);
       }
 
       attachPin(pinCirc, [0.85, 0, 0], 'Otot Melingkar (Sirkuler)', '#fb923c');
@@ -3007,71 +3209,158 @@
 
     function buildSubmodule5_1() {
       const mode = APP_STATE.subMode || 'lancelet';
-      setCameraView(0.25, 1.12, 9.4);
+      setCameraView(0.28, 1.12, 9.2);
 
       if (mode === 'lancelet') {
-        const bodyMat = createBioMaterial('#cbd5e1', { texType: 'skin', transparent: true, opacity: 0.32, cutawayTarget: true });
-        const bodyGeo = new THREE.SphereGeometry(1, 32, 22);
-        bodyGeo.scale(3.9, 0.72, 0.42);
-        addOutlinedMesh(sceneGroup, bodyGeo, bodyMat, { explodeOffset: [0, 0.9, 0] });
+        // Tubuh fusiform pipih lateral khas Branchiostoma (ujung rostrum & ekor meruncing)
+        const bodyMat = createBioMaterial('#cbd5e1', { texType: 'skin', transparent: true, opacity: 0.34, cutawayTarget: true });
+        createFusiformBody(sceneGroup, [
+          [0.01, -4.1], [0.22, -3.5], [0.55, -2.4], [0.76, -1.0],
+          [0.78, 0.5], [0.64, 1.8], [0.38, 3.0], [0.02, 4.1]
+        ], [1.0, 1.05, 0.48], bodyMat, { explodeOffset: [0, 0.85, 0] });
 
+        // Sirip dorsal memanjang & sirip ekor lanset (lanceolate fin)
+        const finMat = createBioMaterial('#94a3b8', { texType: 'membrane', transparent: true, opacity: 0.45 });
+        createExtrudedMesh(sceneGroup, [
+          [-3.1, 0.55], [-1.5, 0.85], [1.5, 0.82], [3.5, 0.45],
+          [4.25, 0.0], [3.5, -0.42], [1.8, -0.62], [1.8, -0.35],
+          [3.1, -0.15], [3.1, 0.25], [-1.5, 0.65]
+        ], 0.04, 0.01, finMat);
+
+        // Tudung mulut (oral hood) & tentakel sensorik (buccal cirri) + bintik mata frontal
+        const hoodMat = createBioMaterial('#93c5fd', { texType: 'skin', transparent: true, opacity: 0.65 });
+        const mouthHood = addOutlinedMesh(sceneGroup, new THREE.ConeGeometry(0.42, 0.95, 16, 1, true), hoodMat, {
+          pos: [-3.55, -0.22, 0], rot: [0, 0, -Math.PI / 2 - 0.25]
+        });
+        const cirriMat = createBioMaterial('#fde68a', { texType: 'shell' });
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 9 - 0.5) * Math.PI * 1.1;
+          addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.02, 0.035, 0.45, 8), cirriMat, {
+            pos: [-3.92, -0.28 + Math.sin(ang) * 0.24, Math.cos(ang) * 0.22],
+            rot: [0, 0, Math.PI / 2 + Math.sin(ang) * 0.35]
+          });
+        }
+        // Bintik mata pigmen anterior (frontal eyespot)
+        addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.08, 12, 12), createBioMaterial('#0f172a', { texType: 'chitin' }), {
+          pos: [-3.78, 0.14, 0]
+        });
+
+        // 1. Tali Saraf Dorsal Berongga (dengan vesikel otak anterior)
         const nerveMat = createBioMaterial('#38bdf8', { texType: 'membrane' });
-        const nerveMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.08, 0.05, 6.8, 16), nerveMat, { pos: [0.1, 0.34, 0], rot: [0, 0, Math.PI / 2] });
+        const nerveMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.075, 0.045, 7.1, 16), nerveMat, { pos: [0.05, 0.36, 0], rot: [0, 0, Math.PI / 2] });
+        addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.12, 14, 14), nerveMat, { pos: [-3.5, 0.36, 0] });
+
+        // 2. Notokord (memanjang hingga ujung rostrum — ciri Cephalochordata)
         const notoMat = createBioMaterial('#fbbf24', { texType: 'shell' });
-        const notoMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.13, 0.09, 7.2, 18), notoMat, { pos: [0, 0.12, 0], rot: [0, 0, Math.PI / 2] });
+        const notoMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.12, 0.07, 7.7, 18), notoMat, { pos: [-0.15, 0.14, 0], rot: [0, 0, Math.PI / 2] });
+
+        // 3. Keranjang Celah Faring & Atriopori
         const slitMat = createBioMaterial('#2dd4bf', { texType: 'membrane' });
         let slitRef;
-        for (let i = 0; i < 8; i++) {
-          const sl = addOutlinedMesh(sceneGroup, new THREE.BoxGeometry(0.12, 0.44, 0.36), slitMat, { pos: [-2.4 + i * 0.28, -0.18, 0] });
-          if (i === 3) slitRef = sl;
+        for (let i = 0; i < 11; i++) {
+          const sl = addOutlinedMesh(sceneGroup, new THREE.BoxGeometry(0.11, 0.46, 0.32), slitMat, {
+            pos: [-2.75 + i * 0.23, -0.18, 0], rot: [0, 0, -0.22]
+          });
+          if (i === 4) slitRef = sl;
         }
+
+        // 5. Endostil & Saluran Usus menuju Anus (sebelum ekor)
         const endoMat = createBioMaterial('#f472b6', { texType: 'tissue' });
-        const endoMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.06, 0.06, 2.2, 12), endoMat, { pos: [-1.4, -0.45, 0], rot: [0, 0, Math.PI / 2] });
+        const endoMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.055, 0.055, 2.4, 12), endoMat, { pos: [-1.6, -0.46, 0], rot: [0, 0, Math.PI / 2] });
+        addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.11, 0.09, 2.1, 14), createBioMaterial('#fb923c', { texType: 'tissue' }), { pos: [0.85, -0.24, 0], rot: [0, 0, Math.PI / 2] });
+
+        // 4. Ekor Pasca-Anal Berotot (Segmen Miomer < berbentuk V)
+        const tailGroup = new THREE.Group();
+        tailGroup.position.set(1.9, 0, 0);
+        sceneGroup.add(tailGroup);
         const tailMat = createBioMaterial('#fb7185', { texType: 'muscle' });
-        const tail = addOutlinedMesh(sceneGroup, new THREE.ConeGeometry(0.45, 1.8, 16), tailMat, { pos: [3.2, -0.05, 0], rot: [0, 0, -Math.PI / 2] });
+        for (let m = 0; m < 6; m++) {
+          const sc = 1 - m * 0.13;
+          addOutlinedMesh(tailGroup, new THREE.ConeGeometry(0.46 * sc, 0.55, 14), tailMat, {
+            pos: [0.25 + m * 0.32, -0.02, 0], rot: [0, 0, -Math.PI / 2], scale: [1, 1.15, 0.52]
+          });
+        }
 
         const particles = [];
         const pMat = createBioMaterial('#7dd3fc', { texType: 'membrane' });
         for (let i = 0; i < 12; i++) {
-          particles.push({ mesh: addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.07, 10, 10), pMat), off: i / 12 });
+          particles.push({ mesh: addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.065, 10, 10), pMat), off: i / 12 });
         }
 
-        attachPin(nerveMesh, [0.1, 0.4, 0], '1. Tali Saraf Dorsal Berongga', '#38bdf8');
-        attachPin(notoMesh, [0.14, -1.0, 0.1], '2. Notokord (Penopang Lentur)', '#fbbf24');
-        attachPin(slitRef, [0, 0, 0.22], '3. Celah Faring', '#2dd4bf');
+        attachPin(nerveMesh, [0.1, 0.42, 0], '1. Tali Saraf Dorsal Berongga', '#38bdf8');
+        attachPin(notoMesh, [0.14, -1.1, 0.1], '2. Notokord (Penopang Lentur)', '#fbbf24');
+        attachPin(slitRef, [0, 0, 0.2], '3. Celah Faring Penyaring', '#2dd4bf');
+        attachPin(mouthHood, [-0.15, -0.25, 0.2], 'Mulut & Tentakel Cirri', '#93c5fd');
         attachPin(endoMesh, [-0.1, 0, 0], '5. Endostil (Homolog Tiroid)', '#f472b6');
-        attachPin(tail, [0, 0.2, 0], '4. Ekor Pasca-Anal Berotot', '#fb7185');
+        attachPin(tailGroup, [1.1, 0.18, 0], '4. Ekor Pasca-Anal (Miomer)', '#fb7185');
 
         activeUpdateFn = (t) => {
-          tail.rotation.y = Math.sin(t * 4.5) * 0.25;
+          tailGroup.rotation.y = Math.sin(t * 4.5) * 0.24;
           particles.forEach(p => {
             const prog = (t * 0.45 + p.off) % 1;
-            p.mesh.position.set(-3.6 + prog * 3.4, -0.18 + Math.sin(prog * 10) * 0.08, 0.24);
+            p.mesh.position.set(-4.1 + prog * 3.8, -0.2 + Math.sin(prog * 10) * 0.08, 0.22);
           });
         };
       } else if (mode === 'tunicate_larva') {
-        const bodyMat = createBioMaterial('#a78bfa', { texType: 'membrane', transparent: true, opacity: 0.62 });
-        const headMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(1.1, 24, 20), bodyMat, { pos: [-1.2, 0, 0], scale: [1.3, 0.9, 0.9] });
+        // Larva Tunikata mirip berudu dengan papila pelekat mulut & oselus mata hitam
+        const bodyMat = createBioMaterial('#a78bfa', { texType: 'membrane', transparent: true, opacity: 0.56 });
+        const headMesh = createFusiformBody(sceneGroup, [
+          [0.01, -2.5], [0.45, -2.0], [0.98, -1.2], [1.05, -0.4], [0.52, 0.2]
+        ], [1.0, 0.95, 0.85], bodyMat);
+
+        // 3 Papila pelekat anterior & mulut sifon + bintik mata (oselus)
+        const papMat = createBioMaterial('#fde68a', { texType: 'shell' });
+        [-0.22, 0, 0.22].forEach(py => {
+          addOutlinedMesh(sceneGroup, new THREE.ConeGeometry(0.09, 0.35, 10), papMat, {
+            pos: [-2.58, py, 0], rot: [0, 0, Math.PI / 2]
+          });
+        });
+        addRealisticEye(sceneGroup, [-1.55, 0.42, 0.62], 0.16, '#38bdf8', [-0.3, 0.2, 1]);
+        addRealisticEye(sceneGroup, [-1.55, 0.42, -0.62], 0.16, '#38bdf8', [-0.3, 0.2, -1]);
+
+        // Keranjang faring internal larva
+        addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.48, 0.42, 1.15, 14, 3, true), createBioMaterial('#2dd4bf', { texType: 'membrane', doubleSide: true }), {
+          pos: [-1.35, -0.1, 0], rot: [0, 0, Math.PI / 2]
+        });
+
         const tailGroup = new THREE.Group();
-        tailGroup.position.set(0, 0, 0);
+        tailGroup.position.set(0.1, 0, 0);
         sceneGroup.add(tailGroup);
-        addOutlinedMesh(tailGroup, new THREE.ConeGeometry(0.45, 3.6, 18), bodyMat, { pos: [1.6, 0, 0], rot: [0, 0, -Math.PI / 2] });
-        const notoLarv = addOutlinedMesh(tailGroup, new THREE.CylinderGeometry(0.1, 0.06, 3.2, 12), createBioMaterial('#fbbf24', { texType: 'shell' }), { pos: [1.4, 0, 0], rot: [0, 0, Math.PI / 2] });
-        const nerveLarv = addOutlinedMesh(tailGroup, new THREE.CylinderGeometry(0.07, 0.04, 3.1, 12), createBioMaterial('#38bdf8', { texType: 'membrane' }), { pos: [1.4, 0.16, 0], rot: [0, 0, Math.PI / 2] });
+        createFusiformBody(tailGroup, [
+          [0.48, 0.0], [0.38, 1.2], [0.22, 2.5], [0.02, 3.8]
+        ], [1.0, 1.15, 0.42], bodyMat);
+
+        const notoLarv = addOutlinedMesh(tailGroup, new THREE.CylinderGeometry(0.095, 0.045, 3.4, 12), createBioMaterial('#fbbf24', { texType: 'shell' }), { pos: [1.75, 0, 0], rot: [0, 0, Math.PI / 2] });
+        const nerveLarv = addOutlinedMesh(tailGroup, new THREE.CylinderGeometry(0.065, 0.035, 3.3, 12), createBioMaterial('#38bdf8', { texType: 'membrane' }), { pos: [1.7, 0.16, 0], rot: [0, 0, Math.PI / 2] });
 
         attachPin(nerveLarv, [0.1, 0, 0], 'Tali Saraf Dorsal', '#38bdf8');
         attachPin(notoLarv, [-0.1, -0.5, 0], 'Notokord (Pada Ekor Larva)', '#fbbf24');
-        attachPin(headMesh, [0, 0.85, 0], 'Faring Bercelah (Larva)', '#a78bfa');
+        attachPin(headMesh, [0, 0.85, -1.2], 'Papila Mulut & Oselus Mata', '#a78bfa');
 
-        activeUpdateFn = (t) => { tailGroup.rotation.y = Math.sin(t * 5.2) * 0.32; };
+        activeUpdateFn = (t) => { tailGroup.rotation.y = Math.sin(t * 5.2) * 0.34; };
       } else {
-        const tunicMat = createBioMaterial('#0d9488', { texType: 'skin', transparent: true, opacity: 0.72, cutawayTarget: true });
-        addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(1.45, 28, 22), tunicMat, { pos: [0, -0.3, 0], scale: [1.0, 1.3, 0.9] });
-        const sIn = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.36, 0.44, 1.2, 20), tunicMat, { pos: [-0.55, 1.5, 0], rot: [0, 0, 0.2] });
-        const sEx = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.32, 0.4, 1.1, 20), tunicMat, { pos: [0.65, 1.35, 0], rot: [0, 0, -0.25] });
-        const basket = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.75, 0.65, 1.6, 16, 4, true), createBioMaterial('#2dd4bf', { texType: 'membrane', doubleSide: true }), { pos: [-0.1, -0.2, 0] });
+        // Tunikata Dewasa (Sea Squirt) bertubuh kantung organik dengan bibir sifon berlobus & batuan dasar
+        const rockMat = createBioMaterial('#475569', { texType: 'shell' });
+        addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(1.8, 2.1, 0.45, 20), rockMat, { pos: [0, -2.0, 0] });
 
-        attachPin(sIn, [0, 0.6, 0], 'Sifon Incurrent (Air Masuk)', '#38bdf8');
+        const tunicMat = createBioMaterial('#0d9488', { texType: 'skin', transparent: true, opacity: 0.68, cutawayTarget: true });
+        const bodyPts = [
+          [0.85, -1.8], [1.35, -1.1], [1.48, -0.2], [1.32, 0.7], [0.95, 1.25]
+        ].map(([r, y]) => new THREE.Vector2(r, y));
+        addOutlinedMesh(sceneGroup, new THREE.LatheGeometry(bodyPts, 28), tunicMat, { scale: [1.0, 1.0, 0.88] });
+
+        // Dua sifon berbibir (oral/incurrent & atrial/excurrent)
+        const sIn = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.38, 0.48, 1.15, 20, 1, true), tunicMat, { pos: [-0.52, 1.55, 0], rot: [0, 0, 0.22] });
+        addOutlinedMesh(sceneGroup, new THREE.TorusGeometry(0.38, 0.08, 12, 24), createBioMaterial('#5eead4', { texType: 'skin' }), { pos: [-0.64, 2.1, 0], rot: [Math.PI / 2 - 0.22, 0, 0] });
+
+        const sEx = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.32, 0.42, 1.05, 20, 1, true), tunicMat, { pos: [0.68, 1.38, 0], rot: [0, 0, -0.28] });
+        addOutlinedMesh(sceneGroup, new THREE.TorusGeometry(0.32, 0.075, 12, 24), createBioMaterial('#5eead4', { texType: 'skin' }), { pos: [0.82, 1.88, 0], rot: [Math.PI / 2 + 0.28, 0, 0] });
+
+        // Keranjang faring berjaring + lambung melengkung internal
+        const basket = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.76, 0.66, 1.65, 18, 5, true), createBioMaterial('#2dd4bf', { texType: 'membrane', doubleSide: true }), { pos: [-0.15, -0.15, 0] });
+        addOutlinedMesh(sceneGroup, new THREE.TorusGeometry(0.38, 0.14, 12, 20, Math.PI * 1.3), createBioMaterial('#f59e0b', { texType: 'tissue' }), { pos: [0.25, -1.15, 0] });
+
+        attachPin(sIn, [0, 0.6, 0], 'Sifon Incurrent / Mulut (Air Masuk)', '#38bdf8');
         attachPin(sEx, [0, 0.55, 0], 'Sifon Excurrent (Air Keluar)', '#2dd4bf');
         attachPin(basket, [0, 0, 0.72], 'Keranjang Faring (Notokord Hilang)', '#fbbf24');
 
@@ -3081,104 +3370,277 @@
 
     function buildSubmodule5_2() {
       const mode = APP_STATE.subMode || 'perch';
-      setCameraView(0.32, 1.12, 9.5);
+      setCameraView(0.36, 1.12, 9.6);
 
       if (mode === 'perch') {
         const fishGroup = new THREE.Group();
         sceneGroup.add(fishGroup);
 
-        const bodyMat = createBioMaterial('#14b8a6', { texType: 'scales', transparent: true, opacity: 0.66, cutawayTarget: true });
-        const bodyGeo = new THREE.SphereGeometry(1, 32, 24);
-        bodyGeo.scale(2.8, 1.15, 0.62);
-        addOutlinedMesh(fishGroup, bodyGeo, bodyMat, { explodeOffset: [0, 0.8, 0] });
+        // 1. Tubuh ikan Perch hidrodinamis (profil moncong, dahi, punggung, pangkal ekor)
+        const bodyMat = createBioMaterial('#14b8a6', { texType: 'scales', transparent: true, opacity: 0.62, cutawayTarget: true });
+        createFusiformBody(fishGroup, [
+          [0.02, -3.2], [0.42, -2.75], [0.88, -2.0], [1.18, -1.0],
+          [1.22, 0.0], [0.98, 1.1], [0.55, 2.1], [0.34, 2.75], [0.28, 3.05]
+        ], [1.0, 1.05, 0.56], bodyMat, { explodeOffset: [0, 0.85, 0] });
 
-        const finMat = createBioMaterial('#2dd4bf', { texType: 'membrane', doubleSide: true });
-        const tailFin = addOutlinedMesh(fishGroup, new THREE.ConeGeometry(0.95, 1.5, 4), finMat, { pos: [3.1, 0, 0], rot: [0, 0, Math.PI / 2], scale: [1, 1, 0.15] });
-        addOutlinedMesh(fishGroup, new THREE.BoxGeometry(1.8, 0.65, 0.08), finMat, { pos: [0.2, 1.25, 0] });
+        // 2. Moncong & Rahang Mulut Terminal (Rahang atas + rahang bawah bergerak bernapas)
+        const headMat = createBioMaterial('#0f766e', { texType: 'scales' });
+        addOutlinedMesh(fishGroup, new THREE.SphereGeometry(0.44, 18, 16), headMat, {
+          pos: [-2.75, 0.08, 0], scale: [1.35, 0.72, 0.78]
+        });
+        const lowerJaw = addOutlinedMesh(fishGroup, new THREE.BoxGeometry(0.75, 0.16, 0.46), headMat, {
+          pos: [-2.82, -0.18, 0], rot: [0, 0, -0.14]
+        });
+        // Rongga mulut dalam gelap kemerahan
+        addOutlinedMesh(fishGroup, new THREE.SphereGeometry(0.24, 12, 12), createBioMaterial('#9f1239', { texType: 'tissue' }), {
+          pos: [-2.95, -0.05, 0], scale: [1.1, 0.55, 0.7]
+        });
 
-        const operculum = addOutlinedMesh(fishGroup, new THREE.BoxGeometry(0.65, 1.05, 0.12), createBioMaterial('#0ea5e9', { texType: 'scales' }), { pos: [-1.35, 0, 0.56] });
-        addOutlinedMesh(fishGroup, new THREE.BoxGeometry(0.45, 0.72, 0.45), createBioMaterial('#f43f5e', { texType: 'tissue' }), { pos: [-1.45, 0, 0] });
+        // 3. Sepasang Mata Ikan Realistis (iris emas)
+        const eyeL = addRealisticEye(fishGroup, [-2.35, 0.28, 0.42], 0.21, '#facc15', [-0.35, 0.1, 1]);
+        addRealisticEye(fishGroup, [-2.35, 0.28, -0.42], 0.21, '#facc15', [-0.35, 0.1, -1]);
 
-        const bladderMat = createBioMaterial('#7dd3fc', { texType: 'membrane', transparent: true, opacity: 0.85 });
-        const bladder = addOutlinedMesh(fishGroup, new THREE.SphereGeometry(0.55, 24, 20), bladderMat, { pos: [0.25, 0.22, 0], scale: [2.1, 0.85, 0.75] });
+        // 4. Operkulum melengkung (tutup insang) & filamen insang merah di baliknya
+        const operculum = createExtrudedMesh(fishGroup, [
+          [-0.35, 0.55], [0.22, 0.45], [0.38, -0.1], [0.18, -0.58], [-0.35, -0.45]
+        ], 0.08, 0.02, createBioMaterial('#0284c7', { texType: 'scales' }), {
+          pos: [-1.52, -0.02, 0.52], rot: [0, 0.15, 0]
+        });
+        createExtrudedMesh(fishGroup, [
+          [-0.35, 0.55], [0.22, 0.45], [0.38, -0.1], [0.18, -0.58], [-0.35, -0.45]
+        ], 0.08, 0.02, createBioMaterial('#0284c7', { texType: 'scales' }), {
+          pos: [-1.52, -0.02, -0.52], rot: [0, -0.15, 0]
+        });
+        // Lengkungan lamela insang merah
+        for (let g = 0; g < 3; g++) {
+          addOutlinedMesh(fishGroup, new THREE.TorusGeometry(0.42, 0.055, 10, 18, Math.PI * 0.85), createBioMaterial('#e11d48', { texType: 'tissue' }), {
+            pos: [-1.62 + g * 0.1, -0.04, 0], rot: [0, Math.PI / 2, -0.7]
+          });
+        }
 
-        attachPin(bladder, [0, 0.45, 0.3], 'Gelembung Renang (Daya Apung)', '#38bdf8');
-        attachPin(operculum, [0, 0, 0.12], 'Operkulum & Insang', '#f43f5e');
-        attachPin(tailFin, [0, -0.35, 0], 'Sirip Ekor (Actinopterygii)', '#2dd4bf');
+        // 5. Sirip-sirip anatomis (Dorsal berduri + dorsal lunak, ekor homoserkal bercabang, pektoral, pelvik, anal)
+        const finMat = createBioMaterial('#2dd4bf', { texType: 'membrane', transparent: true, opacity: 0.78 });
+        // Sirip dorsal anterior berduri
+        createExtrudedMesh(fishGroup, [
+          [-0.9, 0.0], [-0.65, 0.82], [-0.15, 0.88], [0.35, 0.72], [0.65, 0.0]
+        ], 0.04, 0.01, finMat, { pos: [-0.35, 1.18, 0] });
+        // Sirip dorsal posterior
+        createExtrudedMesh(fishGroup, [
+          [-0.45, 0.0], [-0.25, 0.65], [0.35, 0.58], [0.55, 0.0]
+        ], 0.04, 0.01, finMat, { pos: [0.95, 0.98, 0] });
+        // Sirip ekor homoserkal (simetris atas-bawah)
+        const tailFin = createExtrudedMesh(fishGroup, [
+          [0.0, 0.28], [1.25, 1.05], [0.95, 0.0], [1.25, -1.05], [0.0, -0.28]
+        ], 0.045, 0.01, finMat, { pos: [3.0, 0, 0] });
+        // Sirip pektoral & pelvik & anal
+        createExtrudedMesh(fishGroup, [[0, 0.15], [0.85, 0.35], [0.95, -0.22], [0.1, -0.22]], 0.035, 0.01, finMat, {
+          pos: [-1.15, -0.45, 0.56], rot: [0.35, -0.3, -0.2]
+        });
+        createExtrudedMesh(fishGroup, [[0, 0.15], [0.85, 0.35], [0.95, -0.22], [0.1, -0.22]], 0.035, 0.01, finMat, {
+          pos: [-1.15, -0.45, -0.56], rot: [-0.35, 0.3, -0.2]
+        });
+        createExtrudedMesh(fishGroup, [[-0.35, 0], [0.15, -0.62], [0.45, -0.45], [0.35, 0]], 0.035, 0.01, finMat, {
+          pos: [1.15, -0.92, 0]
+        });
+
+        // 6. Gelembung Renang (2 bilik khas ikan teleostei) + tulang belakang
+        addOutlinedMesh(fishGroup, new THREE.CylinderGeometry(0.055, 0.045, 4.8, 12), createBioMaterial('#fef3c7', { texType: 'bone' }), {
+          pos: [0.25, 0.58, 0], rot: [0, 0, Math.PI / 2]
+        });
+        const bladderMat = createBioMaterial('#38bdf8', { texType: 'membrane', transparent: true, opacity: 0.85 });
+        const bladder = addOutlinedMesh(fishGroup, new THREE.SphereGeometry(0.54, 24, 20), bladderMat, { pos: [0.15, 0.2, 0], scale: [2.15, 0.78, 0.68] });
+
+        attachPin(eyeL, [0, 0.2, 0], 'Mata Berlensa & Mulut Terminal', '#facc15');
+        attachPin(bladder, [0, 0.42, 0.28], 'Gelembung Renang (Daya Apung)', '#38bdf8');
+        attachPin(operculum, [0, 0, 0.12], 'Operkulum & Lamela Insang', '#f43f5e');
+        attachPin(tailFin, [0.55, 0.45, 0], 'Sirip Ekor Homoserkal', '#2dd4bf');
 
         activeUpdateFn = (t) => {
           const vol = APP_STATE.sliders.swimBladder || 1.0;
-          bladder.scale.set(2.1 * Math.pow(vol, 0.35), 0.85 * Math.pow(vol, 0.55), 0.75 * Math.pow(vol, 0.55));
+          bladder.scale.set(2.15 * Math.pow(vol, 0.35), 0.78 * Math.pow(vol, 0.55), 0.68 * Math.pow(vol, 0.55));
           fishGroup.position.y = (vol - 0.9) * 1.45 + Math.sin(t * 2.0) * 0.1;
-          tailFin.rotation.y = Math.sin(t * 5.0) * 0.28;
-          operculum.rotation.y = 0.18 + Math.sin(t * 3.5) * 0.14;
+          tailFin.rotation.y = Math.sin(t * 5.0) * 0.26;
+          operculum.rotation.y = 0.16 + Math.sin(t * 3.5) * 0.12;
+          lowerJaw.rotation.z = -0.14 - Math.max(0, Math.sin(t * 3.5)) * 0.14;
         };
       } else if (mode === 'shark') {
-        const sharkMat = createBioMaterial('#64748b', { texType: 'scales', transparent: true, opacity: 0.72, cutawayTarget: true });
-        const bodyGeo = new THREE.SphereGeometry(1, 32, 22);
-        bodyGeo.scale(3.4, 0.82, 0.72);
-        addOutlinedMesh(sceneGroup, bodyGeo, sharkMat);
-        const dorsalFin = addOutlinedMesh(sceneGroup, new THREE.ConeGeometry(0.55, 1.35, 12), sharkMat, { pos: [-0.2, 1.25, 0], rot: [0, 0, -0.35], scale: [1, 1, 0.2] });
-        addOutlinedMesh(sceneGroup, new THREE.BoxGeometry(1.1, 0.12, 1.8), sharkMat, { pos: [-0.8, -0.45, 1.1], rot: [0.2, -0.35, 0] });
-        addOutlinedMesh(sceneGroup, new THREE.BoxGeometry(1.1, 0.12, 1.8), sharkMat, { pos: [-0.8, -0.45, -1.1], rot: [-0.2, 0.35, 0] });
+        const sharkGroup = new THREE.Group();
+        sceneGroup.add(sharkGroup);
+
+        // 1. Tubuh Hiu Torpedo Fusiform dengan moncong kerucut (rostrum)
+        const sharkMat = createBioMaterial('#64748b', { texType: 'scales', transparent: true, opacity: 0.66, cutawayTarget: true });
+        createFusiformBody(sharkGroup, [
+          [0.01, -3.7], [0.28, -3.15], [0.68, -2.2], [0.96, -1.0],
+          [0.98, 0.2], [0.75, 1.5], [0.42, 2.7], [0.24, 3.4]
+        ], [1.0, 0.92, 0.78], sharkMat, { explodeOffset: [0, 0.85, 0] });
+
+        // 2. Mulut Ventral (di bawah moncong) lengkap dengan lengkung rahang & barisan gigi segitiga putih!
+        const mouthCavity = addOutlinedMesh(sharkGroup, new THREE.SphereGeometry(0.45, 16, 14), createBioMaterial('#881337', { texType: 'tissue' }), {
+          pos: [-2.45, -0.34, 0], scale: [1.15, 0.52, 0.92]
+        });
+        const sharkJaw = addOutlinedMesh(sharkGroup, new THREE.TorusGeometry(0.38, 0.08, 10, 18, Math.PI), createBioMaterial('#94a3b8', { texType: 'skin' }), {
+          pos: [-2.42, -0.42, 0], rot: [Math.PI / 2 + 0.25, 0, Math.PI / 2]
+        });
+        const toothMat = createBioMaterial('#f8fafc', { texType: 'bone' });
+        for (let i = -3; i <= 3; i++) {
+          const ang = (i / 4) * 1.1;
+          addOutlinedMesh(sharkGroup, new THREE.ConeGeometry(0.045, 0.14, 6), toothMat, {
+            pos: [-2.78 + Math.abs(i) * 0.05, -0.24, Math.sin(ang) * 0.34], rot: [0, 0, Math.PI]
+          });
+          addOutlinedMesh(sharkGroup, new THREE.ConeGeometry(0.04, 0.12, 6), toothMat, {
+            pos: [-2.74 + Math.abs(i) * 0.05, -0.44, Math.sin(ang) * 0.32]
+          });
+        }
+
+        // 3. Sepasang Mata Hiu (sisi lateral kepala) & 5 Celah Insang (Gill Slits) terbuka
+        const sharkEye = addRealisticEye(sharkGroup, [-2.55, 0.14, 0.56], 0.17, '#38bdf8', [-0.35, 0.05, 1]);
+        addRealisticEye(sharkGroup, [-2.55, 0.14, -0.56], 0.17, '#38bdf8', [-0.35, 0.05, -1]);
+
+        const slitMat = createBioMaterial('#1e293b', { texType: 'chitin' });
+        let gillSlitRef;
+        for (let s = 0; s < 5; s++) {
+          const gs = addOutlinedMesh(sharkGroup, new THREE.BoxGeometry(0.05, 0.56, 0.12), slitMat, {
+            pos: [-1.65 + s * 0.16, -0.06, 0.78 - s * 0.01], rot: [0, 0.12, -0.15]
+          });
+          addOutlinedMesh(sharkGroup, new THREE.BoxGeometry(0.05, 0.56, 0.12), slitMat, {
+            pos: [-1.65 + s * 0.16, -0.06, -(0.78 - s * 0.01)], rot: [0, -0.12, -0.15]
+          });
+          if (s === 2) gillSlitRef = gs;
+        }
+
+        // 4. Sirip Dorsal Segitiga Melengkung, Sirip Pektoral Hidrodinamis, & Ekor Heteroserkal (lobus atas panjang)
+        const dorsalFin = createExtrudedMesh(sharkGroup, [
+          [-0.65, 0.0], [0.15, 1.38], [0.42, 1.25], [0.25, 0.45], [0.65, 0.0]
+        ], 0.06, 0.015, sharkMat, { pos: [-0.2, 1.25, 0] });
+
+        createExtrudedMesh(sharkGroup, [
+          [-0.45, 0.15], [0.55, 0.25], [1.35, -1.35], [0.45, -1.15], [-0.25, -0.15]
+        ], 0.05, 0.01, sharkMat, { pos: [-1.05, -0.52, 0.95], rot: [1.18, -0.15, -0.25] });
+        createExtrudedMesh(sharkGroup, [
+          [-0.45, 0.15], [0.55, 0.25], [1.35, -1.35], [0.45, -1.15], [-0.25, -0.15]
+        ], 0.05, 0.01, sharkMat, { pos: [-1.05, -0.52, -0.95], rot: [-1.18, 0.15, -0.25] });
+
+        const heteroTail = createExtrudedMesh(sharkGroup, [
+          [0.0, 0.22], [1.45, 1.55], [1.15, 0.35], [0.65, -0.1], [1.05, -0.85], [0.0, -0.22]
+        ], 0.05, 0.01, sharkMat, { pos: [3.35, 0.12, 0] });
+
+        // 5. Organ Internal: Hati besar kaya minyak skualena & rangka tulang rawan
         const liverMat = createBioMaterial('#d97706', { texType: 'tissue' });
-        const liverMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.32, 0.24, 2.6, 18), liverMat, { pos: [-0.2, -0.1, 0], rot: [0, 0, Math.PI / 2] });
-        const spineMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.1, 0.08, 5.2, 14), createBioMaterial('#e2e8f0', { texType: 'bone' }), { pos: [0.3, 0.35, 0], rot: [0, 0, Math.PI / 2] });
+        const liverMesh = addOutlinedMesh(sharkGroup, new THREE.CylinderGeometry(0.32, 0.22, 2.7, 18), liverMat, { pos: [-0.15, -0.14, 0], rot: [0, 0, Math.PI / 2] });
+        const spineMesh = addOutlinedMesh(sharkGroup, new THREE.CylinderGeometry(0.09, 0.06, 5.6, 14), createBioMaterial('#e2e8f0', { texType: 'bone' }), { pos: [0.4, 0.36, 0], rot: [0, 0, Math.PI / 2] });
 
+        attachPin(sharkEye, [0, 0.2, 0], 'Mata & Mulut Ventral Bergigi', '#38bdf8');
+        attachPin(gillSlitRef, [0, 0.3, 0.12], '5 Celah Insang (Tanpa Operkulum)', '#94a3b8');
         attachPin(liverMesh, [-0.25, 0, 0.3], 'Hati Besar Kaya Minyak (Daya Apung)', '#d97706');
-        attachPin(spineMesh, [0.15, -0.8, 0], 'Rangka Tulang Rawan (Chondrichthyes)', '#e2e8f0');
-        attachPin(dorsalFin, [0, 0.5, 0], 'Sirip Dorsal & Sisik Plakoid', '#94a3b8');
+        attachPin(spineMesh, [0.15, -0.7, 0], 'Rangka Tulang Rawan (Chondrichthyes)', '#e2e8f0');
+        attachPin(dorsalFin, [0, 0.55, 0], 'Sirip Dorsal & Ekor Heteroserkal', '#cbd5e1');
 
-        activeUpdateFn = (t) => { sceneGroup.rotation.y = Math.sin(t * 0.7) * 0.35; };
+        activeUpdateFn = (t) => {
+          sharkGroup.rotation.y = Math.sin(t * 0.7) * 0.32;
+          heteroTail.rotation.y = Math.sin(t * 3.8) * 0.24;
+          sharkJaw.rotation.z = Math.sin(t * 2.2) * 0.06;
+        };
       } else {
-        const tikMat = createBioMaterial('#0d9488', { texType: 'scales', transparent: true, opacity: 0.68, cutawayTarget: true });
-        const bodyGeo = new THREE.SphereGeometry(1, 28, 20);
-        bodyGeo.scale(3.1, 0.62, 0.95);
-        const tikBody = addOutlinedMesh(sceneGroup, bodyGeo, tikMat);
+        // Tiktaalik roseae: Kepala pipih mirip buaya dengan mata di puncak kepala & sirip berdaging bertulang
+        const tikGroup = new THREE.Group();
+        sceneGroup.add(tikGroup);
 
+        const tikMat = createBioMaterial('#0d9488', { texType: 'scales', transparent: true, opacity: 0.66, cutawayTarget: true });
+        createFusiformBody(tikGroup, [
+          [0.02, -3.5], [0.45, -3.0], [0.82, -2.1], [0.95, -0.9],
+          [0.92, 0.4], [0.68, 1.7], [0.35, 2.8], [0.05, 3.6]
+        ], [1.0, 0.54, 1.05], tikMat, { explodeOffset: [0, 0.75, 0] });
+
+        // Moncong pipih melebar & celah mulut + deretan gigi kecil
+        addOutlinedMesh(tikGroup, new THREE.SphereGeometry(0.65, 18, 14), createBioMaterial('#115e59', { texType: 'scales' }), {
+          pos: [-2.75, -0.02, 0], scale: [1.45, 0.34, 1.15]
+        });
+        addOutlinedMesh(tikGroup, new THREE.BoxGeometry(1.4, 0.05, 1.15), createBioMaterial('#1e293b', { texType: 'chitin' }), {
+          pos: [-2.82, -0.1, 0]
+        });
+
+        // Sepasang mata dorsal menonjol di atas tengkorak pipih (untuk mengintip di air dangkal)
+        const tikEye = addRealisticEye(tikGroup, [-2.25, 0.32, 0.44], 0.19, '#facc15', [-0.2, 0.55, 0.6]);
+        addRealisticEye(tikGroup, [-2.25, 0.32, -0.44], 0.19, '#facc15', [-0.2, 0.55, -0.6]);
+
+        // 4 Sirip berlobus berdaging dengan kerangka tulang Humerus -> Radius & Ulna -> Jari-jari awal
         const boneMat = createBioMaterial('#facc15', { texType: 'bone' });
+        const lobeMat = createBioMaterial('#2dd4bf', { texType: 'skin', transparent: true, opacity: 0.68 });
         let limbBoneRef;
         [-1, 1].forEach(side => {
-          const hum = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.14, 0.12, 1.15, 14), boneMat, {
-            pos: [-0.9, -0.45, side * 1.05], rot: [side * 0.65, 0, 0.2]
+          // Sirip pektoral depan berlobus
+          addOutlinedMesh(tikGroup, new THREE.SphereGeometry(0.52, 16, 14), lobeMat, {
+            pos: [-0.95, -0.58, side * 1.18], scale: [0.85, 1.45, 0.45], rot: [side * 0.55, 0, 0.18]
           });
-          addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.1, 0.1, 0.9, 12), boneMat, {
-            pos: [-0.9, -1.05, side * 1.42], rot: [side * 0.25, 0, 0]
+          const hum = addOutlinedMesh(tikGroup, new THREE.CylinderGeometry(0.13, 0.11, 0.72, 14), boneMat, {
+            pos: [-0.95, -0.35, side * 0.96], rot: [side * 0.65, 0, 0.18]
+          });
+          addOutlinedMesh(tikGroup, new THREE.CylinderGeometry(0.08, 0.08, 0.62, 12), boneMat, {
+            pos: [-0.88, -0.85, side * 1.28], rot: [side * 0.35, 0, 0.1]
+          });
+          addOutlinedMesh(tikGroup, new THREE.CylinderGeometry(0.08, 0.08, 0.62, 12), boneMat, {
+            pos: [-1.04, -0.85, side * 1.28], rot: [side * 0.35, 0, 0.25]
+          });
+          // Sirip pelvik belakang
+          addOutlinedMesh(tikGroup, new THREE.SphereGeometry(0.42, 14, 12), lobeMat, {
+            pos: [1.15, -0.52, side * 0.92], scale: [0.8, 1.25, 0.4], rot: [side * 0.5, 0, 0.2]
           });
           if (side === 1) limbBoneRef = hum;
         });
 
-        attachPin(limbBoneRef, [0, -0.2, 0.2], 'Tulang Humerus–Radius–Ulna (Sirip Lobus)', '#facc15');
-        attachPin(tikBody, [-2.5, 0.35, 0], 'Kepala Pipih & Leher Fleksibel (Tiktaalik)', '#2dd4bf');
+        attachPin(tikEye, [0, 0.22, 0], 'Mata Dorsal & Moncong Pipih (Tiktaalik)', '#facc15');
+        attachPin(limbBoneRef, [0, -0.25, 0.2], 'Tulang Humerus–Radius–Ulna (Sirip Lobus)', '#fde047');
+        attachPin(tikGroup, [-1.6, 0.45, 0], 'Leher Fleksibel (Transisi Tetrapoda)', '#2dd4bf');
 
-        activeUpdateFn = (t) => { sceneGroup.position.y = Math.sin(t * 1.8) * 0.12; };
+        activeUpdateFn = (t) => { tikGroup.position.y = Math.sin(t * 1.8) * 0.12; };
       }
     }
 
     function buildSubmodule6_1() {
       setCameraView(0.45, 1.08, 8.8);
 
+      // Cangkang kapur oval berpori dengan potongan melintang bersih
       const shellMat = createBioMaterial('#f8fafc', { texType: 'shell', cutawayTarget: true, doubleSide: true });
       const shellGeo = new THREE.SphereGeometry(2.3, 36, 28, Math.PI * 0.15, Math.PI * 1.4);
       shellGeo.scale(1.28, 0.95, 0.95);
       const shellMesh = addOutlinedMesh(sceneGroup, shellGeo, shellMat, { explodeOffset: [0, 0.85, -0.6] });
 
-      const chorionMat = createBioMaterial('#2dd4bf', { texType: 'membrane', transparent: true, opacity: 0.34, doubleSide: true });
+      // Membran Korion
+      const chorionMat = createBioMaterial('#2dd4bf', { texType: 'membrane', transparent: true, opacity: 0.32, doubleSide: true });
       const chorGeo = new THREE.SphereGeometry(2.12, 32, 24, Math.PI * 0.18, Math.PI * 1.35);
       chorGeo.scale(1.26, 0.92, 0.92);
       addOutlinedMesh(sceneGroup, chorGeo, chorionMat, { explodeOffset: [0, 0.45, -0.3] });
 
-      const amnionMat = createBioMaterial('#38bdf8', { texType: 'membrane', transparent: true, opacity: 0.42 });
-      const amnionMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(1.12, 28, 24), amnionMat, { pos: [-0.2, 0.45, 0.15], explodeOffset: [0, 0.7, 0.5] });
+      // Kantung Amnion pelindung embrio
+      const amnionMat = createBioMaterial('#38bdf8', { texType: 'membrane', transparent: true, opacity: 0.38 });
+      const amnionMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(1.16, 28, 24), amnionMat, { pos: [-0.22, 0.46, 0.15], explodeOffset: [0, 0.7, 0.5] });
 
+      // Embrio Amniota realistis: badan melengkung, kepala, mata embrio gelap, bakal paruh/moncong & kuncup tungkai!
+      const embGroup = new THREE.Group();
+      embGroup.position.set(-0.22, 0.46, 0.15);
+      sceneGroup.add(embGroup);
       const embMat = createBioMaterial('#fda4af', { texType: 'tissue' });
-      const embryo = addOutlinedMesh(sceneGroup, new THREE.TorusGeometry(0.42, 0.22, 16, 28, Math.PI * 1.45), embMat, { pos: [-0.2, 0.45, 0.15], rot: [0, 0, 0.5] });
+      addOutlinedMesh(embGroup, new THREE.TorusGeometry(0.36, 0.18, 16, 28, Math.PI * 1.35), embMat, { rot: [0, 0, 0.45] });
+      // Kepala embrio & kuncup paruh/mulut
+      addOutlinedMesh(embGroup, new THREE.SphereGeometry(0.28, 18, 16), embMat, { pos: [-0.24, 0.32, 0.02], scale: [1.15, 0.95, 0.92] });
+      addOutlinedMesh(embGroup, new THREE.ConeGeometry(0.09, 0.24, 12), createBioMaterial('#fde68a', { texType: 'shell' }), {
+        pos: [-0.52, 0.26, 0.02], rot: [0, 0, Math.PI / 2 + 0.2]
+      });
+      // Mata embrio bertitik hitam besar
+      addRealisticEye(embGroup, [-0.26, 0.38, 0.23], 0.11, '#38bdf8', [-0.2, 0.1, 1]);
+      // Kuncup sayap/tungkai & ekor embrio
+      addOutlinedMesh(embGroup, new THREE.SphereGeometry(0.11, 12, 12), embMat, { pos: [0.05, 0.05, 0.22], scale: [1.3, 0.7, 0.6] });
 
+      // Kantung Kuning Telur (Yolk Sac) + jaringan pembuluh darah vitelin merah
       const yolkMat = createBioMaterial('#facc15', { texType: 'tissue' });
-      const yolkMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.88, 28, 24), yolkMat, { pos: [-0.45, -0.78, 0.1], explodeOffset: [-0.5, -0.7, 0.3] });
+      const yolkMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.86, 28, 24), yolkMat, { pos: [-0.45, -0.78, 0.1], explodeOffset: [-0.5, -0.7, 0.3] });
+      addOutlinedMesh(sceneGroup, new THREE.TorusGeometry(0.87, 0.025, 8, 28, Math.PI * 1.2), createBioMaterial('#ef4444', { texType: 'muscle' }), {
+        pos: [-0.45, -0.78, 0.1], rot: [0.4, 0.2, 0.5]
+      });
 
-      const allanMat = createBioMaterial('#fb7185', { texType: 'membrane', transparent: true, opacity: 0.78 });
-      const allanMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.75, 24, 20), allanMat, { pos: [1.15, -0.25, 0.15], scale: [1.2, 0.95, 0.85], explodeOffset: [0.8, -0.3, 0.3] });
+      // Alantois (terhubung ke perut embrio lewat tangkai alantois)
+      const allanMat = createBioMaterial('#fb7185', { texType: 'membrane', transparent: true, opacity: 0.76 });
+      const allanMesh = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.74, 24, 20), allanMat, { pos: [1.15, -0.25, 0.15], scale: [1.2, 0.95, 0.85], explodeOffset: [0.8, -0.3, 0.3] });
 
       const o2List = [], co2List = [];
       const o2Mat = createBioMaterial('#38bdf8', { texType: 'membrane' });
@@ -3188,14 +3650,14 @@
         co2List.push({ mesh: addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.08, 10, 10), co2Mat), off: i / 6 });
       }
 
-      attachPin(amnionMesh, [0, 0.55, 0.65], 'Embrio & Kantung Amnion', '#38bdf8');
+      attachPin(amnionMesh, [0, 0.62, 0.65], 'Embrio Bermata & Kantung Amnion', '#38bdf8');
       attachPin(yolkMesh, [0, -0.45, 0.55], 'Kantung Kuning Telur (Nutrisi)', '#facc15');
       attachPin(allanMesh, [0.35, 0, 0.4], 'Alantois (Limbah & Gas)', '#fb7185');
       attachPin(shellMesh, [0.3, 2.0, -0.15], 'Korion & Cangkang Berpori', '#2dd4bf');
 
       activeUpdateFn = (t) => {
-        const beat = 1 + Math.sin(t * 4.5) * 0.06;
-        embryo.scale.setScalar(beat);
+        const beat = 1 + Math.sin(t * 4.5) * 0.05;
+        embGroup.scale.setScalar(beat);
         o2List.forEach(p => {
           const prog = (t * 0.4 + p.off) % 1;
           p.mesh.position.set(3.4 - prog * 1.7, 0.8 + Math.sin(p.off * 6) * 0.4, 0.6);
@@ -3214,87 +3676,218 @@
       if (mode === 'skulls') {
         const boneDiMat = createBioMaterial('#bef264', { texType: 'bone' });
         const boneSyMat = createBioMaterial('#bae6fd', { texType: 'bone' });
-        const holeMat = createBioMaterial('#08111f', { texType: 'chitin' });
+        const orbitMat = createBioMaterial('#091322', { texType: 'chitin' });
+        const toothMat = createBioMaterial('#f8fafc', { texType: 'bone' });
 
+        // --- KIRI: TENGKORAK DIAPSIDA (Profil Kranial Organik + Moncong Reptil + Gigi + 2 Fenestra) ---
         const diGroup = new THREE.Group();
-        diGroup.position.set(-2.4, 0, 0);
+        diGroup.position.set(-2.45, 0.1, 0);
         sceneGroup.add(diGroup);
-        addOutlinedMesh(diGroup, new THREE.BoxGeometry(2.6, 1.5, 1.35), boneDiMat);
-        addOutlinedMesh(diGroup, new THREE.BoxGeometry(1.3, 0.75, 1.05), boneDiMat, { pos: [-1.6, -0.25, 0] });
-        addOutlinedMesh(diGroup, new THREE.CylinderGeometry(0.36, 0.36, 1.42, 18), holeMat, { pos: [-0.45, 0.15, 0], rot: [Math.PI / 2, 0, 0] });
-        const diFen1 = addOutlinedMesh(diGroup, new THREE.CylinderGeometry(0.25, 0.25, 1.42, 16), createBioMaterial('#ef4444', { texType: 'membrane' }), { pos: [0.65, 0.42, 0], rot: [Math.PI / 2, 0, 0] });
-        addOutlinedMesh(diGroup, new THREE.CylinderGeometry(0.28, 0.28, 1.42, 16), createBioMaterial('#f59e0b', { texType: 'membrane' }), { pos: [0.65, -0.32, 0], rot: [Math.PI / 2, 0, 0] });
 
+        // Profil tengkorak atas Diapsida (ExtrudeGeometry anatomis)
+        createExtrudedMesh(diGroup, [
+          [-2.05, -0.22], [-1.85, 0.18], [-0.95, 0.48], [0.1, 0.82],
+          [1.25, 0.78], [1.45, 0.15], [1.35, -0.35], [0.45, -0.35],
+          [-0.55, -0.28], [-1.95, -0.28]
+        ], 1.12, 0.08, boneDiMat, { pos: [-0.25, 0.22, 0] });
+
+        // Rahang bawah Diapsida + barisan gigi kerucut seragam (homodont)
+        const diJaw = createExtrudedMesh(diGroup, [
+          [-1.95, -0.42], [0.95, -0.42], [1.22, -0.68], [0.35, -0.82], [-1.85, -0.62]
+        ], 0.96, 0.05, boneDiMat, { pos: [-0.25, -0.05, 0] });
+        for (let t = 0; t < 7; t++) {
+          const tx = -2.0 + t * 0.28;
+          addOutlinedMesh(diGroup, new THREE.ConeGeometry(0.045, 0.16, 6), toothMat, { pos: [tx, -0.14, 0.45], rot: [0, 0, Math.PI] });
+          addOutlinedMesh(diGroup, new THREE.ConeGeometry(0.045, 0.16, 6), toothMat, { pos: [tx, -0.14, -0.45], rot: [0, 0, Math.PI] });
+        }
+
+        // Rongga mata (Orbit) dengan bola mata reptil + 2 Bukaan Temporal (Atas & Bawah)
+        addOutlinedMesh(diGroup, new THREE.CylinderGeometry(0.36, 0.36, 1.32, 20), orbitMat, { pos: [-0.62, 0.34, 0], rot: [Math.PI / 2, 0, 0] });
+        addRealisticEye(diGroup, [-0.62, 0.34, 0.52], 0.22, '#f59e0b', [-0.2, 0, 1]);
+        const diFen1 = addOutlinedMesh(diGroup, new THREE.CylinderGeometry(0.24, 0.24, 1.32, 16), createBioMaterial('#ef4444', { texType: 'membrane' }), { pos: [0.48, 0.62, 0], rot: [Math.PI / 2, 0, 0] });
+        addOutlinedMesh(diGroup, new THREE.CylinderGeometry(0.27, 0.27, 1.32, 16), createBioMaterial('#f59e0b', { texType: 'membrane' }), { pos: [0.52, -0.02, 0], rot: [Math.PI / 2, 0, 0] });
+
+        // --- KANAN: TENGKORAK SYNAPSIDA (Tempurung Otak Membulat + Gigi Heterodont Taring + 1 Fenestra) ---
         const syGroup = new THREE.Group();
-        syGroup.position.set(2.4, 0, 0);
+        syGroup.position.set(2.45, 0.1, 0);
         sceneGroup.add(syGroup);
-        addOutlinedMesh(syGroup, new THREE.BoxGeometry(2.6, 1.5, 1.35), boneSyMat);
-        addOutlinedMesh(syGroup, new THREE.BoxGeometry(1.3, 0.85, 1.15), boneSyMat, { pos: [-1.55, -0.2, 0] });
-        addOutlinedMesh(syGroup, new THREE.CylinderGeometry(0.38, 0.38, 1.42, 18), holeMat, { pos: [-0.45, 0.15, 0], rot: [Math.PI / 2, 0, 0] });
-        const syFen = addOutlinedMesh(syGroup, new THREE.CylinderGeometry(0.38, 0.38, 1.42, 18), createBioMaterial('#38bdf8', { texType: 'membrane' }), { pos: [0.68, -0.15, 0], rot: [Math.PI / 2, 0, 0] });
 
-        attachPin(diGroup, [0, 0.95, 0], 'Diapsida: 2 Bukaan Temporal', '#a3e635');
-        attachPin(syGroup, [0, 0.95, 0], 'Synapsida: 1 Bukaan Temporal', '#38bdf8');
-        attachPin(diFen1, [0, 0.72, 0], 'Fenestra Atas & Bawah', '#ef4444');
-        attachPin(syFen, [0, 0.72, 0], 'Fenestra Tunggal (Zigomatik)', '#38bdf8');
+        createExtrudedMesh(syGroup, [
+          [-2.0, -0.22], [-1.75, 0.25], [-0.85, 0.52], [0.25, 0.88],
+          [1.25, 0.72], [1.42, 0.05], [1.22, -0.42], [0.25, -0.36],
+          [-0.75, -0.28], [-1.92, -0.28]
+        ], 1.18, 0.1, boneSyMat, { pos: [-0.25, 0.22, 0] });
+
+        const syJaw = createExtrudedMesh(syGroup, [
+          [-1.92, -0.42], [0.85, -0.42], [1.15, -0.75], [0.25, -0.85], [-1.82, -0.64]
+        ], 0.98, 0.06, boneSyMat, { pos: [-0.25, -0.05, 0] });
+
+        // Gigi Heterodont Mamalia (Gigi seri + Taring tajam menonjol + Geraham)
+        addOutlinedMesh(syGroup, new THREE.ConeGeometry(0.065, 0.28, 8), toothMat, { pos: [-1.52, -0.18, 0.46], rot: [0, 0, Math.PI] });
+        addOutlinedMesh(syGroup, new THREE.ConeGeometry(0.065, 0.28, 8), toothMat, { pos: [-1.52, -0.18, -0.46], rot: [0, 0, Math.PI] });
+        for (let m = 0; m < 4; m++) {
+          addOutlinedMesh(syGroup, new THREE.BoxGeometry(0.16, 0.12, 0.14), toothMat, { pos: [-1.18 + m * 0.22, -0.11, 0.45] });
+        }
+
+        // Orbit mata + 1 Bukaan Temporal Tunggal (Lengkung Zigomatik)
+        addOutlinedMesh(syGroup, new THREE.CylinderGeometry(0.38, 0.38, 1.38, 20), orbitMat, { pos: [-0.62, 0.35, 0], rot: [Math.PI / 2, 0, 0] });
+        addRealisticEye(syGroup, [-0.62, 0.35, 0.55], 0.23, '#38bdf8', [-0.2, 0, 1]);
+        const syFen = addOutlinedMesh(syGroup, new THREE.CylinderGeometry(0.38, 0.38, 1.38, 18), createBioMaterial('#38bdf8', { texType: 'membrane' }), { pos: [0.55, 0.12, 0], rot: [Math.PI / 2, 0, 0] });
+
+        attachPin(diGroup, [0, 1.05, 0], 'Diapsida: 2 Bukaan Temporal', '#a3e635');
+        attachPin(syGroup, [0, 1.05, 0], 'Synapsida: 1 Bukaan + Gigi Taring', '#38bdf8');
+        attachPin(diFen1, [0, 0.68, 0], 'Fenestra Atas & Bawah', '#ef4444');
+        attachPin(syFen, [0, 0.68, 0], 'Fenestra Tunggal (Zigomatik)', '#38bdf8');
 
         activeUpdateFn = (t) => {
           diGroup.rotation.y = Math.sin(t * 0.7) * 0.42;
           syGroup.rotation.y = Math.sin(t * 0.7) * 0.42;
+          diJaw.rotation.z = Math.max(0, Math.sin(t * 2.5)) * 0.08;
+          syJaw.rotation.z = Math.max(0, Math.sin(t * 2.5)) * 0.08;
         };
       } else if (mode === 'bird_lung') {
-        const lungMat = createBioMaterial('#fb7185', { texType: 'tissue' });
-        const sacMat = createBioMaterial('#38bdf8', { texType: 'membrane', transparent: true, opacity: 0.65 });
-        const boneMat = createBioMaterial('#fef3c7', { texType: 'bone', transparent: true, opacity: 0.75 });
+        // Siluet Burung Aerodinamis Transparan lengkap dengan kepala, paruh tajam, mata, ekor & sayap!
+        const birdGroup = new THREE.Group();
+        sceneGroup.add(birdGroup);
 
-        addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.16, 0.16, 2.4, 16), sacMat, { pos: [-2.6, 0.4, 0], rot: [0, 0, Math.PI / 2] });
-        const postSac = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.95, 24, 20), sacMat, { pos: [1.8, -0.25, 0] });
-        const lungs = addOutlinedMesh(sceneGroup, new THREE.BoxGeometry(1.6, 0.85, 1.15), lungMat, { pos: [0, 0.45, 0] });
-        const antSac = addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.8, 24, 20), sacMat, { pos: [-1.4, -0.35, 0] });
-        const boneMesh = addOutlinedMesh(sceneGroup, new THREE.CylinderGeometry(0.35, 0.35, 3.6, 20, 1, true), boneMat, { pos: [0, -1.9, 0], rot: [0, 0, Math.PI / 2] });
+        const birdShellMat = createBioMaterial('#94a3b8', { texType: 'scales', transparent: true, opacity: 0.24, cutawayTarget: true });
+        // Badan burung aerodinamis
+        createFusiformBody(birdGroup, [
+          [0.05, -2.5], [0.75, -1.9], [1.32, -0.8], [1.38, 0.3],
+          [1.05, 1.5], [0.52, 2.5], [0.15, 3.1]
+        ], [1.0, 1.05, 0.85], birdShellMat, { pos: [0.1, -0.1, 0] });
+
+        // Leher, Kepala Burung, Mata Realistis & Paruh Kerucut Runcing
+        addOutlinedMesh(birdGroup, new THREE.CylinderGeometry(0.42, 0.65, 1.15, 18), birdShellMat, {
+          pos: [-2.25, 0.75, 0], rot: [0, 0, 0.55]
+        });
+        const birdHead = addOutlinedMesh(birdGroup, new THREE.SphereGeometry(0.56, 20, 18), createBioMaterial('#64748b', { texType: 'scales', transparent: true, opacity: 0.55 }), {
+          pos: [-2.75, 1.35, 0], scale: [1.15, 0.95, 0.92]
+        });
+        // Paruh atas & paruh bawah burung (kuning keemasan)
+        const beakMat = createBioMaterial('#f59e0b', { texType: 'shell' });
+        const upperBeak = addOutlinedMesh(birdGroup, new THREE.ConeGeometry(0.22, 0.85, 14), beakMat, {
+          pos: [-3.55, 1.36, 0], rot: [0, 0, Math.PI / 2 + 0.08]
+        });
+        const lowerBeak = addOutlinedMesh(birdGroup, new THREE.ConeGeometry(0.16, 0.72, 12), beakMat, {
+          pos: [-3.48, 1.24, 0], rot: [0, 0, Math.PI / 2 - 0.05]
+        });
+        // Sepasang mata burung tajam
+        const birdEye = addRealisticEye(birdGroup, [-2.78, 1.46, 0.44], 0.17, '#facc15', [-0.3, 0.1, 1]);
+        addRealisticEye(birdGroup, [-2.78, 1.46, -0.44], 0.17, '#facc15', [-0.3, 0.1, -1]);
+
+        // Bulu ekor kipas burung
+        createExtrudedMesh(birdGroup, [
+          [0, 0.12], [1.35, 0.55], [1.45, -0.15], [0, -0.12]
+        ], 0.05, 0.01, birdShellMat, { pos: [3.2, 0.15, 0], rot: [0, 0, 0.18] });
+
+        // --- SISTEM PERNAPASAN SATU ARAH BURUNG (Trakea -> Kantung Udara Posterior -> Paru-paru Parabronki -> Kantung Udara Anterior) ---
+        const lungMat = createBioMaterial('#e11d48', { texType: 'tissue' });
+        const sacMat = createBioMaterial('#38bdf8', { texType: 'membrane', transparent: true, opacity: 0.68 });
+        const boneMat = createBioMaterial('#fef3c7', { texType: 'bone', transparent: true, opacity: 0.78 });
+
+        // Trakea melengkung dari paruh masuk ke rongga dada
+        const trachCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-3.1, 1.25, 0),
+          new THREE.Vector3(-2.3, 0.65, 0),
+          new THREE.Vector3(-1.35, 0.12, 0),
+          new THREE.Vector3(-0.3, 0.05, 0)
+        ]);
+        addOutlinedMesh(birdGroup, new THREE.TubeGeometry(trachCurve, 24, 0.12, 12, false), sacMat);
+
+        // Paru-paru kompak dengan tabung-tabung parabronki paralel (bukan kubus!)
+        const lungGroup = new THREE.Group();
+        lungGroup.position.set(0.05, 0.42, 0);
+        birdGroup.add(lungGroup);
+        const lungMain = addOutlinedMesh(lungGroup, new THREE.SphereGeometry(0.75, 22, 18), lungMat, { scale: [1.35, 0.62, 0.78] });
+        for (let p = -2; p <= 2; p++) {
+          addOutlinedMesh(lungGroup, new THREE.CylinderGeometry(0.055, 0.055, 1.45, 10), createBioMaterial('#fda4af', { texType: 'membrane' }), {
+            pos: [0, p * 0.08, 0.42], rot: [0, 0, Math.PI / 2]
+          });
+        }
+
+        // Kantung udara posterior & anterior berbentuk lobus organik
+        const postSac = addOutlinedMesh(birdGroup, new THREE.SphereGeometry(0.78, 22, 18), sacMat, { pos: [1.45, -0.15, 0], scale: [1.25, 0.88, 0.85] });
+        const antSac = addOutlinedMesh(birdGroup, new THREE.SphereGeometry(0.65, 22, 18), sacMat, { pos: [-1.15, -0.28, 0], scale: [1.15, 0.82, 0.8] });
+
+        // Tulang Humerus Sayap Pneumatik Berongga (dengan struktur penyangga trabekula di dalam)
+        const boneMesh = addOutlinedMesh(birdGroup, new THREE.CylinderGeometry(0.28, 0.28, 3.1, 20, 1, true), boneMat, { pos: [0.1, -1.95, 0], rot: [0, 0, Math.PI / 2] });
+        addOutlinedMesh(birdGroup, new THREE.TorusKnotGeometry(0.14, 0.03, 32, 6), boneMat, { pos: [-0.4, -1.95, 0] });
+        addOutlinedMesh(birdGroup, new THREE.TorusKnotGeometry(0.14, 0.03, 32, 6), boneMat, { pos: [0.5, -1.95, 0] });
 
         const airBalls = [];
         const aMat = createBioMaterial('#7dd3fc', { texType: 'membrane' });
         for (let i = 0; i < 12; i++) {
-          airBalls.push({ mesh: addOutlinedMesh(sceneGroup, new THREE.SphereGeometry(0.09, 10, 10), aMat), off: i / 12 });
+          airBalls.push({ mesh: addOutlinedMesh(birdGroup, new THREE.SphereGeometry(0.085, 10, 10), aMat), off: i / 12 });
         }
 
-        attachPin(lungs, [0, 0.45, 0.3], 'Paru-Paru (Aliran Udara 1 Arah)', '#fb7185');
-        attachPin(postSac, [0.4, 0.55, 0.3], 'Kantung Udara Posterior', '#38bdf8');
-        attachPin(antSac, [-0.35, -0.55, 0.3], 'Kantung Udara Anterior', '#2dd4bf');
+        attachPin(birdEye, [0, 0.22, 0], 'Kepala, Mata & Paruh Burung', '#facc15');
+        attachPin(lungMain, [0, 0.42, 0.25], 'Paru-Paru Parabronki (Aliran 1 Arah)', '#fb7185');
+        attachPin(postSac, [0.4, 0.45, 0.25], 'Kantung Udara Posterior', '#38bdf8');
+        attachPin(antSac, [-0.35, -0.45, 0.25], 'Kantung Udara Anterior', '#2dd4bf');
         attachPin(boneMesh, [-0.35, 0, 0.2], 'Tulang Pneumatik Berongga Ringan', '#fef3c7');
 
         activeUpdateFn = (t) => {
-          const breath = 1 + Math.sin(t * 2.5) * 0.16;
-          postSac.scale.setScalar(breath);
-          antSac.scale.setScalar(breath);
+          const breath = 1 + Math.sin(t * 2.5) * 0.14;
+          postSac.scale.set(1.25 * breath, 0.88 * breath, 0.85 * breath);
+          antSac.scale.set(1.15 * breath, 0.82 * breath, 0.8 * breath);
+          lowerBeak.rotation.z = Math.PI / 2 - 0.05 - Math.max(0, Math.sin(t * 2.5)) * 0.08;
           airBalls.forEach(b => {
             const p = (t * 0.35 + b.off) % 1;
-            if (p < 0.33) b.mesh.position.set(-3.4 + p * 3 * 5.2, -0.25, 0.35);
-            else if (p < 0.66) b.mesh.position.set(1.8 - (p - 0.33) * 3 * 1.8, -0.25 + (p - 0.33) * 3 * 0.7, 0.35);
-            else b.mesh.position.set(0 - (p - 0.66) * 3 * 3.4, 0.45, 0.35);
+            if (p < 0.33) b.mesh.position.set(-2.6 + p * 3 * 4.0, -0.15, 0.28);
+            else if (p < 0.66) b.mesh.position.set(1.45 - (p - 0.33) * 3 * 1.4, -0.15 + (p - 0.33) * 3 * 0.57, 0.28);
+            else b.mesh.position.set(0.05 - (p - 0.66) * 3 * 2.6, 0.42, 0.28);
           });
         };
       } else {
-        const mono = new THREE.Group(); mono.position.set(-3.1, 0, 0); sceneGroup.add(mono);
+        // 3 Subkelas Mamalia dengan anatomi & aksen wajah/mata/mulut realistis!
+        const mono = new THREE.Group(); mono.position.set(-3.15, 0, 0); sceneGroup.add(mono);
         const mars = new THREE.Group(); mars.position.set(0, 0, 0); sceneGroup.add(mars);
-        const euth = new THREE.Group(); euth.position.set(3.1, 0, 0); sceneGroup.add(euth);
+        const euth = new THREE.Group(); euth.position.set(3.15, 0, 0); sceneGroup.add(euth);
 
-        addOutlinedMesh(mono, new THREE.SphereGeometry(0.95, 24, 20), createBioMaterial('#fde68a', { texType: 'shell' }), { scale: [1, 1.25, 1] });
-        addOutlinedMesh(mars, new THREE.SphereGeometry(1.1, 24, 20, 0, Math.PI * 2, Math.PI * 0.35, Math.PI * 0.65), createBioMaterial('#d97706', { texType: 'skin', doubleSide: true }));
-        addOutlinedMesh(mars, new THREE.SphereGeometry(0.45, 18, 16), createBioMaterial('#fda4af', { texType: 'tissue' }), { pos: [0, 0.35, 0] });
-        addOutlinedMesh(euth, new THREE.SphereGeometry(1.2, 24, 20), createBioMaterial('#f472b6', { texType: 'membrane', transparent: true, opacity: 0.38 }));
-        addOutlinedMesh(euth, new THREE.CylinderGeometry(0.65, 0.65, 0.25, 20), createBioMaterial('#ef4444', { texType: 'tissue' }), { pos: [0, 0.9, 0] });
-        addOutlinedMesh(euth, new THREE.TorusGeometry(0.42, 0.2, 14, 24, Math.PI * 1.4), createBioMaterial('#fda4af', { texType: 'tissue' }), { pos: [0, -0.1, 0] });
+        // 1. Monotremata: Telur amniotik + kepala Platipus berparuh bebek & mata
+        addOutlinedMesh(mono, new THREE.SphereGeometry(0.88, 24, 20), createBioMaterial('#fde68a', { texType: 'shell' }), { pos: [0, -0.35, 0], scale: [1, 1.22, 1] });
+        const platHead = addOutlinedMesh(mono, new THREE.SphereGeometry(0.55, 20, 18), createBioMaterial('#78350f', { texType: 'skin' }), { pos: [0.15, 0.95, 0], scale: [1.15, 0.82, 0.95] });
+        addOutlinedMesh(mono, new THREE.CylinderGeometry(0.28, 0.36, 0.72, 16), createBioMaterial('#334155', { texType: 'skin' }), {
+          pos: [-0.55, 0.82, 0], rot: [0, 0, Math.PI / 2 + 0.15], scale: [0.42, 1, 1.1]
+        });
+        addRealisticEye(mono, [-0.12, 1.08, 0.42], 0.12, '#facc15', [-0.3, 0.1, 1]);
 
-        attachPin(mono, [0, 1.25, 0], 'Monotremata (Bertelur)', '#fde68a');
-        attachPin(mars, [0, 1.0, 0], 'Marsupialia (Kantung/Pouch)', '#f59e0b');
-        attachPin(euth, [0, 1.25, 0], 'Eutheria (Plasenta Kompleks)', '#f472b6');
+        // 2. Marsupialia: Kantung induk (Pouch) & anak Kanguru (Joey) berkepala, bertelinga panjang & bermata!
+        addOutlinedMesh(mars, new THREE.SphereGeometry(1.12, 24, 20, 0, Math.PI * 2, Math.PI * 0.38, Math.PI * 0.62), createBioMaterial('#d97706', { texType: 'skin', doubleSide: true }), { pos: [0, -0.15, 0] });
+        const joeyHead = addOutlinedMesh(mars, new THREE.SphereGeometry(0.46, 20, 18), createBioMaterial('#f59e0b', { texType: 'skin' }), { pos: [0, 0.48, 0.05], scale: [1.15, 0.95, 0.9] });
+        // Moncong & hidung joey
+        addOutlinedMesh(mars, new THREE.SphereGeometry(0.24, 14, 14), createBioMaterial('#fbbf24', { texType: 'skin' }), { pos: [-0.38, 0.42, 0.05], scale: [1.2, 0.8, 0.8] });
+        addOutlinedMesh(mars, new THREE.SphereGeometry(0.07, 10, 10), createBioMaterial('#1e293b', { texType: 'chitin' }), { pos: [-0.58, 0.46, 0.05] });
+        // Sepasang telinga kanguru panjang & mata
+        addOutlinedMesh(mars, new THREE.ConeGeometry(0.12, 0.65, 12), createBioMaterial('#d97706', { texType: 'skin' }), { pos: [0.14, 1.02, 0.22], rot: [0.22, 0, -0.22] });
+        addOutlinedMesh(mars, new THREE.ConeGeometry(0.12, 0.65, 12), createBioMaterial('#d97706', { texType: 'skin' }), { pos: [0.14, 1.02, -0.22], rot: [-0.22, 0, -0.22] });
+        addRealisticEye(mars, [-0.18, 0.56, 0.36], 0.12, '#0f172a', [-0.3, 0.1, 1]);
+
+        // 3. Eutheria: Rahim transparan, plasenta cakram vaskular, tali pusat & janin bermata/bermulut
+        addOutlinedMesh(euth, new THREE.SphereGeometry(1.22, 24, 20), createBioMaterial('#f472b6', { texType: 'membrane', transparent: true, opacity: 0.34 }));
+        const placenta = addOutlinedMesh(euth, new THREE.CylinderGeometry(0.68, 0.68, 0.24, 22), createBioMaterial('#e11d48', { texType: 'tissue' }), { pos: [0, 0.92, 0] });
+        // Janin mamalia berplasenta
+        addOutlinedMesh(euth, new THREE.TorusGeometry(0.36, 0.19, 14, 24, Math.PI * 1.4), createBioMaterial('#fda4af', { texType: 'tissue' }), { pos: [0.05, -0.18, 0], rot: [0, 0, 0.4] });
+        addOutlinedMesh(euth, new THREE.SphereGeometry(0.28, 18, 16), createBioMaterial('#fda4af', { texType: 'tissue' }), { pos: [-0.22, 0.16, 0], scale: [1.15, 0.95, 0.9] });
+        addOutlinedMesh(euth, new THREE.SphereGeometry(0.14, 12, 12), createBioMaterial('#fecdd3', { texType: 'skin' }), { pos: [-0.46, 0.1, 0] });
+        addRealisticEye(euth, [-0.24, 0.22, 0.22], 0.1, '#38bdf8', [-0.2, 0.1, 1]);
+        // Tali pusat penghubung plasenta ke janin
+        const cordCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0.85, 0),
+          new THREE.Vector3(0.25, 0.45, 0.18),
+          new THREE.Vector3(0.05, -0.1, 0.12)
+        ]);
+        addOutlinedMesh(euth, new THREE.TubeGeometry(cordCurve, 16, 0.055, 10, false), createBioMaterial('#fb7185', { texType: 'muscle' }));
+
+        attachPin(platHead, [0, 0.55, 0], 'Monotremata (Platipus Bertelur)', '#fde68a');
+        attachPin(joeyHead, [0, 0.85, 0], 'Marsupialia (Joey di Kantung)', '#f59e0b');
+        attachPin(placenta, [0, 0.42, 0], 'Eutheria (Plasenta & Tali Pusat)', '#f472b6');
 
         activeUpdateFn = (t) => {
-          mono.rotation.y = t * 0.5;
-          mars.rotation.y = Math.sin(t * 0.7) * 0.4;
-          euth.rotation.y = -t * 0.4;
+          mono.rotation.y = Math.sin(t * 0.6) * 0.45;
+          mars.rotation.y = Math.sin(t * 0.7) * 0.45;
+          euth.rotation.y = Math.sin(t * 0.65) * 0.45;
         };
       }
     }
@@ -3316,6 +3909,9 @@
       '6.2': buildSubmodule6_2
     };
 
+    /* ============================================================================
+       3D-TO-2D PRECISION LABEL PROJECTION & ANTI-OVERLAP ENGINE
+       ============================================================================ */
     function update3DLabels() {
       const overlay = document.getElementById('label-overlay');
       const svgEl = document.getElementById('label-svg');
@@ -3403,6 +3999,9 @@
       pillsBox.innerHTML = pillsMarkup;
     }
 
+    /* ============================================================================
+       MACROSCOPIC SPECIMEN WIDGET (REAL PHOTOS SYNCED WITH ACTIVE MODE/STAGE)
+       ============================================================================ */
     function resolveActiveSpecimen(sub) {
       if (sub.id === '3.3' && sub.stageSpecimens) {
         const idx = Math.min(3, Math.max(0, Math.round(APP_STATE.sliders.metaStage || 1) - 1));
@@ -3499,6 +4098,9 @@
       ctx.fillText('Mikrograf Ilmiah: ' + sciName, 12, 22);
     }
 
+    /* ============================================================================
+       UI RENDERING & INTERACTION BINDING
+       ============================================================================ */
     function getActiveSubmodule() {
       for (const tab of MODULES_DATA) {
         const found = tab.submodules.find(s => s.id === APP_STATE.activeSubId);
@@ -3553,7 +4155,7 @@
 
       if (ctrl.modes) {
         const modeHeader = document.createElement('div');
-        modeHeader.style.cssText = 'font-size:0.73rem; font-weight:600; color:#bae6fd;';
+        modeHeader.style.cssText = 'font-size:0.73rem; font-weight:600; color:#fde68a;';
         modeHeader.textContent = ctrl.modeTitle || 'Mode Tampilan';
         card.appendChild(modeHeader);
 
@@ -3629,51 +4231,57 @@
       }
       if (sub.id === '2.2' && APP_STATE.subMode === 'torsion') {
         const deg = Math.round(APP_STATE.sliders.torsionAngle || 0);
-        const phase = deg < 45 ? 'Pra-Torsi (Anus di Posterior)' : deg < 150 ? 'Proses Rotasi Torsi Berlangsung' : 'Torsi Sempurna 180° (Anus di Atas Kepala)';
-        baseDetail.title = `Gastropoda: Sudut Torsi ${deg}° — ${phase}`;
-        baseDetail.desc = deg >= 150
-          ? 'Torsi 180° telah lengkap! Rongga mantel, insang, dan anus kini berada di depan tepat di atas kepala, dan saluran pencernaan melengkung membentuk huruf U.'
-          : deg < 45
-            ? 'Kondisi awal sebelum torsi: rongga mantel, insang, dan anus masih menghadap ke belakang (posterior) dengan saluran pencernaan lurus.'
-            : `Massa viseral dan cangkang sedang berputar ${deg}° berlawanan arah jarum jam membawa insang dan rongga mantel ke arah kepala.`;
+        const phase = deg < 45 ? 'Pra-Torsi (Anus di Posterior)' : deg < 135 ? 'Torsi Berlangsung (~90°)' : 'Torsi Penuh 180° (Anus & Insang di Anterior)';
+        return {
+          title: `Sudut Torsi Viseral Aktif: ${deg}° — ${phase}`,
+          desc: deg >= 135
+            ? 'Pada torsi 180°, massa viseral telah berputar penuh sehingga rongga mantel, insang, dan anus berada tepat di atas kepala dan usus melengkung membentuk huruf U.'
+            : deg >= 45
+              ? 'Massa viseral sedang mengalami rotasi asimetris berlawanan arah jarum jam akibat pertumbuhan otot retraktor kanan yang lebih cepat.'
+              : 'Sebelum torsi (0°), rongga mantel dan anus masih menghadap ke belakang (posterior) seperti nenek moyang moluska purba.',
+          mechanism: baseDetail.mechanism
+        };
       }
       if (sub.id === '3.1') {
         const amp = APP_STATE.sliders.whipAmp || 1.0;
         return {
-          title: `Gerak Cambuk Huruf S (Amplitudo ${amp.toFixed(1)}×)`,
-          desc: 'Karena Nematoda hanya memiliki otot longitudinal (tanpa otot melingkar), peningkatan amplitudo memperlihatkan lenturan bergantian dorsal-ventral melawan elastisitas kutikula.',
+          title: `Amplitudo Gerak Gelombang S: ${amp.toFixed(1)}×`,
+          desc: 'Kontraksi bergantian otot longitudinal dorsal dan ventral melawan elastisitas kutikula kolagen menghasilkan gerakan cambuk berbentuk huruf S.',
           mechanism: sub.mechanism
         };
       }
       if (sub.id === '4.1') {
-        const s = Math.round((APP_STATE.sliders.embryoStage || 0.5) * 100);
+        const st = APP_STATE.sliders.embryoStage !== undefined ? APP_STATE.sliders.embryoStage : 0.5;
         return {
-          title: `Tahap Embriogenesis: ${s}% (Spiral vs Radial)`,
-          desc: s < 40
-            ? 'Fase pembelahan awal: perhatikan sel bagian atas Protostomia (kiri) bergeser miring 45° (spiral), sementara Deuterostomia (kanan) sejajar vertikal (radial).'
-            : 'Fase lanjut menuju gastrulasi: blastopori (cincin merah di bawah) pada Protostomia berkembang menjadi MULUT, sedangkan pada Deuterostomia menjadi ANUS.',
+          title: `Tahap Embriogenesis: ${Math.round(st * 100)}% (Pembelahan 8-Sel & Gastrulasi)`,
+          desc: st > 0.65
+            ? 'Pada tahap akhir, blastomer Protostomia terpuntir 45° (spiral) sedangkan Deuterostomia bertumpuk lurus (radial); blastopori berinvaginasi membentuk mulut vs anus.'
+            : 'Zigot membelah secara mitosis awal: perhatikan perbedaan orientasi bidang pembelahan antara sel oranye (Protostomia) dan biru (Deuterostomia).',
           mechanism: sub.mechanism
         };
       }
       if (sub.id === '4.2') {
-        const pct = Math.round((APP_STATE.sliders.ampullaPressure || 0.65) * 100);
+        const ap = APP_STATE.sliders.ampullaPressure !== undefined ? APP_STATE.sliders.ampullaPressure : 0.65;
         return {
-          title: `Tekanan Hidrolik Ampula: ${pct}%`,
-          desc: pct > 65
-            ? 'Ampula berkontraksi kuat memompa air laut ke dalam kaki tabung (tube feet) sehingga kaki memanjang penuh dan menempel kuat pada substrat.'
-            : 'Ampula relaksasi menarik sebagian cairan kembali dari kaki tabung sehingga kaki memendek dan melepaskan cengkeraman.',
+          title: `Tekanan Hidrolik Ampula: ${Math.round(ap * 100)}%`,
+          desc: ap > 0.6
+            ? 'Ampula berkontraksi kuat memompa air laut ke dalam podium kaki tabung sehingga memanjang dan menempel erat pada mangsa (seperti kerang).'
+            : 'Ampula berelaksasi menarik cairan kembali dari kaki tabung sehingga podium memendek dan melepaskan cengkeramannya.',
           mechanism: sub.mechanism
         };
       }
       if (sub.id === '5.2' && APP_STATE.subMode === 'perch') {
         const vol = APP_STATE.sliders.swimBladder || 1.0;
-        const pos = vol > 1.15 ? 'Mengembang → Ikan Naik (Daya Apung Tinggi)' : vol < 0.75 ? 'Mengempis → Ikan Menyelam (Daya Apung Rendah)' : 'Seimbang → Daya Apung Netral';
-        baseDetail.title = `Gelembung Renang Perch (${vol.toFixed(2)}×) — ${pos}`;
-        baseDetail.desc = vol > 1.15
-          ? 'Volume gas dalam gelembung renang membesar sehingga massa jenis rata-rata tubuh ikan lebih ringan dan tubuh terangkat naik tanpa menguras energi sirip.'
-          : vol < 0.75
-            ? 'Volume gas menyusut sehingga massa jenis ikan meningkat dan tubuh turun ke lapisan air lebih dalam.'
-            : 'Volume gas tepat menyeimbangkan berat tubuh ikan sehingga ikan dapat melayang diam di kedalaman konstan.';
+        const buoyancy = vol > 1.15 ? 'Daya Apung Positif (Ikan Naik)' : vol < 0.75 ? 'Daya Apung Negatif (Ikan Menyelam)' : 'Daya Apung Netral (Melayang Stabil)';
+        return {
+          title: `Volume Gelembung Renang: ${vol.toFixed(2)}× — ${buoyancy}`,
+          desc: vol > 1.15
+            ? 'Sekresi gas dari kelenjar gas memperbesar volume gelembung renang, menurunkan massa jenis total ikan sehingga tubuh terdorong naik.'
+            : vol < 0.75
+              ? 'Penyerapan gas ke pembuluh darah mengecilkan gelembung renang, meningkatkan massa jenis ikan sehingga tubuh turun ke perairan dalam.'
+              : 'Volume gas seimbang dengan tekanan hidrostatik air sehingga ikan melayang tanpa mengeluarkan energi berenang.',
+          mechanism: baseDetail.mechanism
+        };
       }
 
       return baseDetail;
@@ -3682,85 +4290,83 @@
     function updateActiveFocusBannerOnly(sub) {
       const detail = getDynamicFocusDetail(sub);
       if (!detail) return;
-      const tEl = document.getElementById('active-focus-title');
-      const dEl = document.getElementById('active-focus-desc');
-      const mEl = document.getElementById('concept-mechanism-text');
-      if (tEl) tEl.textContent = detail.title;
-      if (dEl) dEl.textContent = detail.desc;
-      if (mEl && detail.mechanism) mEl.textContent = detail.mechanism;
+      const titleEl = document.getElementById('focus-banner-title');
+      const descEl = document.getElementById('focus-banner-desc');
+      const mechEl = document.getElementById('concept-mech-text');
+      if (titleEl) titleEl.textContent = detail.title;
+      if (descEl) descEl.textContent = detail.desc;
+      if (mechEl && detail.mechanism) mechEl.textContent = detail.mechanism;
     }
 
-    function formatSliderVal(sliderCfg, v) {
-      if (sliderCfg.id === 'metaStage') {
-        const labels = ['1: Telur', '2: Larva', '3: Pupa', '4: Dewasa'];
-        return labels[Math.min(3, Math.max(0, Math.round(v) - 1))];
+    function formatSliderVal(s, v) {
+      if (s.id === 'metaStage') {
+        const names = ['1: Telur', '2: Larva', '3: Pupa', '4: Dewasa'];
+        return names[Math.round(v) - 1] || v;
       }
-      if (sliderCfg.id === 'embryoStage' || sliderCfg.id === 'ampullaPressure') {
-        return Math.round(v * 100) + '%';
-      }
-      return (sliderCfg.step >= 1 ? Math.round(v) : v.toFixed(1)) + (sliderCfg.unit || '');
+      if (s.id === 'embryoStage') return Math.round(v * 100) + '%';
+      if (s.id === 'ampullaPressure') return Math.round(v * 100) + '%';
+      return v + (s.unit || '');
     }
 
     function renderRightPanel(sub) {
-      const panel = document.getElementById('right-panel');
-      const focusDetail = getDynamicFocusDetail(sub);
+      const rp = document.getElementById('right-panel');
+      const detail = getDynamicFocusDetail(sub);
 
-      let focusHtml = '';
-      if (focusDetail) {
-        focusHtml = `
+      let focusBannerHtml = '';
+      if (detail) {
+        focusBannerHtml = `
           <div class="active-focus-banner">
-            <div class="active-focus-kicker">● Fokus Proses Spesifik Aktif</div>
-            <div class="active-focus-title" id="active-focus-title">${focusDetail.title}</div>
-            <div class="active-focus-desc" id="active-focus-desc">${focusDetail.desc}</div>
+            <div class="active-focus-kicker"><span>✦</span><span>Fokus Spesimen / Proses Aktif</span></div>
+            <div class="active-focus-title" id="focus-banner-title">${detail.title}</div>
+            <div class="active-focus-desc" id="focus-banner-desc">${detail.desc}</div>
           </div>
         `;
       }
 
+      let structHtml = sub.structures.map(st => `
+        <div class="struct-item">
+          <span class="struct-swatch" style="background:${st.color}; color:${st.color};"></span>
+          <div class="struct-text"><strong>${st.name}:</strong> ${st.desc}</div>
+        </div>
+      `).join('');
+
       let taxoHtml = '';
       if (sub.taxonomy && sub.taxonomy.length > 0) {
+        const rows = sub.taxonomy.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join('');
         taxoHtml = `
           <div class="info-block">
-            <h4>Klasifikasi Taksonomi</h4>
+            <h4>Klasifikasi &amp; Taksonomi</h4>
             <table class="taxo-table">
-              <thead><tr><th>Takson / Kelompok</th><th>Ciri &amp; Contoh</th></tr></thead>
-              <tbody>
-                ${sub.taxonomy.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join('')}
-              </tbody>
+              <thead><tr><th>Kelompok</th><th>Ciri &amp; Contoh Utama</th></tr></thead>
+              <tbody>${rows}</tbody>
             </table>
           </div>
         `;
       }
 
-      const activeMechanism = (focusDetail && focusDetail.mechanism) ? focusDetail.mechanism : sub.mechanism;
+      const activeMech = (detail && detail.mechanism) ? detail.mechanism : sub.mechanism;
 
-      panel.innerHTML = `
+      rp.innerHTML = `
         <div>
-          <h2 class="concept-title">${sub.conceptTitle}</h2>
+          <div class="concept-title">${sub.conceptTitle}</div>
           <div class="concept-subtitle">${sub.conceptSub}</div>
         </div>
 
-        ${focusHtml}
+        ${focusBannerHtml}
 
         <div class="info-block">
-          <h4>Konsep Inti</h4>
+          <h4>Konsep Biologi Inti</h4>
           <p>${sub.core}</p>
         </div>
 
         <div class="info-block">
-          <h4>Struktur &amp; Fungsi Anatomi 3D</h4>
-          <div class="struct-list">
-            ${sub.structures.map(st => `
-              <div class="struct-item">
-                <span class="struct-swatch" style="background:${st.color}; color:${st.color};"></span>
-                <div class="struct-text"><strong>${st.name}:</strong> ${st.desc}</div>
-              </div>
-            `).join('')}
-          </div>
+          <h4>Penjelasan Bagian &amp; Kode Warna 3D</h4>
+          <div class="struct-list">${structHtml}</div>
         </div>
 
         <div class="info-block">
-          <h4>Mekanisme Fisiologis</h4>
-          <p id="concept-mechanism-text">${activeMechanism}</p>
+          <h4>Mekanisme Fisiologis / Proses</h4>
+          <p id="concept-mech-text">${activeMech}</p>
         </div>
 
         ${taxoHtml}
@@ -3770,13 +4376,12 @@
           <p>${sub.evolution}</p>
         </div>
       `;
-      panel.scrollTop = 0;
     }
 
     function renderBottomBar(sub) {
       const row = document.getElementById('bottom-cards-row');
       row.innerHTML = sub.bottomCards.map(c => `
-        <div class="bottom-chip" title="${c.v}">
+        <div class="bottom-chip" title="${c.k}: ${c.v}">
           <span class="chip-kicker">${c.k}</span>
           <span class="chip-val">${c.v}</span>
         </div>
@@ -3786,8 +4391,10 @@
     function rebuildActive3DScene() {
       clearCurrentScene();
       const builder = BUILDER_MAP[APP_STATE.activeSubId];
-      if (builder) builder();
-      applyCutawayState();
+      if (builder) {
+        builder();
+        applyCutawayState();
+      }
     }
 
     function selectSubmodule(subId) {
@@ -3798,6 +4405,11 @@
         APP_STATE.subMode = sub.controls.modes[0].id;
       } else {
         APP_STATE.subMode = 'default';
+      }
+
+      if (sub.controls && sub.controls.slider) {
+        const s = sub.controls.slider;
+        APP_STATE.sliders[s.id] = s.default;
       }
 
       document.getElementById('status-badge-text').textContent = sub.badge;
@@ -3811,7 +4423,7 @@
       rebuildActive3DScene();
     }
 
-    function bindStaticUIControls() {
+    function bindGlobalControls() {
       const btnPlay = document.getElementById('btn-play-pause');
       btnPlay.addEventListener('click', () => {
         APP_STATE.isPlaying = !APP_STATE.isPlaying;
@@ -3822,9 +4434,11 @@
 
       document.getElementById('btn-reset-cam').addEventListener('click', resetCamera);
 
-      document.getElementById('slider-speed').addEventListener('input', e => {
+      const speedSlider = document.getElementById('slider-speed');
+      const speedVal = document.getElementById('val-speed');
+      speedSlider.addEventListener('input', e => {
         APP_STATE.speed = parseFloat(e.target.value);
-        document.getElementById('val-speed').textContent = APP_STATE.speed.toFixed(1) + '×';
+        speedVal.textContent = APP_STATE.speed.toFixed(1) + '×';
       });
 
       document.getElementById('toggle-labels-row').addEventListener('click', () => {
@@ -3843,62 +4457,64 @@
         document.getElementById('switch-explode').classList.toggle('on', APP_STATE.explode);
       });
 
+      const specHeader = document.getElementById('specimen-header-toggle');
       const specWidget = document.getElementById('specimen-widget');
-      const specToggleBtn = document.getElementById('btn-specimen-toggle');
-      document.getElementById('specimen-header-toggle').addEventListener('click', () => {
+      const specBtn = document.getElementById('btn-specimen-toggle');
+      specHeader.addEventListener('click', () => {
         APP_STATE.specimenMinimized = !APP_STATE.specimenMinimized;
         specWidget.classList.toggle('minimized', APP_STATE.specimenMinimized);
-        specToggleBtn.textContent = APP_STATE.specimenMinimized ? 'Buka' : 'Tutup';
+        specBtn.textContent = APP_STATE.specimenMinimized ? 'Buka' : 'Tutup';
       });
     }
 
-    function animateLoop(now) {
+    /* ============================================================================
+       MAIN RENDER & ANIMATION LOOP
+       ============================================================================ */
+    function animateLoop(nowMs) {
       requestAnimationFrame(animateLoop);
-      if (!lastFrameTime) lastFrameTime = now;
-      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+
+      if (!camera || !renderer || !scene) return;
+
+      const now = nowMs * 0.001;
+      const dt = lastFrameTime ? Math.min(0.05, now - lastFrameTime) : 0.016;
       lastFrameTime = now;
 
       if (APP_STATE.isPlaying) {
         animationTime += dt * APP_STATE.speed;
       }
 
-      const lerpFactor = 0.1;
-      camState.theta += (camState.desiredTheta - camState.theta) * lerpFactor;
-      camState.phi += (camState.desiredPhi - camState.phi) * lerpFactor;
-      camState.radius += (camState.desiredRadius - camState.radius) * lerpFactor;
-      camState.target.lerp(camState.desiredTarget, lerpFactor);
+      camState.theta += (camState.desiredTheta - camState.theta) * 0.14;
+      camState.phi += (camState.desiredPhi - camState.phi) * 0.14;
+      camState.radius += (camState.desiredRadius - camState.radius) * 0.14;
+      camState.target.lerp(camState.desiredTarget, 0.14);
 
-      camera.position.set(
-        camState.target.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta),
-        camState.target.y + camState.radius * Math.cos(camState.phi),
-        camState.target.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta)
-      );
+      camera.position.x = camState.target.x + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta);
+      camera.position.y = camState.target.y + camState.radius * Math.cos(camState.phi);
+      camera.position.z = camState.target.z + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta);
       camera.lookAt(camState.target);
 
-      const explodeFactor = APP_STATE.explode ? 1.0 : 0.0;
+      const explodeFactor = APP_STATE.explode ? 1 : 0;
       explodeItems.forEach(item => {
+        if (!item || !item.obj) return;
         const targetPos = item.basePos.clone().addScaledVector(item.offset, explodeFactor);
-        item.obj.position.lerp(targetPos, 0.1);
+        item.obj.position.lerp(targetPos, 0.12);
       });
 
       if (activeUpdateFn) {
-        activeUpdateFn(animationTime, dt);
+        activeUpdateFn(animationTime);
       }
 
+      scene.updateMatrixWorld(true);
       renderer.render(scene, camera);
       update3DLabels();
     }
 
-    window.onload = function () {
-      try {
-        initThreeEngine();
-        bindStaticUIControls();
-        selectSubmodule('1.1');
-        requestAnimationFrame(animateLoop);
-      } catch (err) {
-        console.error('Gagal menginisialisasi simulasi 3D:', err);
-      }
-    };
+    window.addEventListener('load', () => {
+      initThreeEngine();
+      bindGlobalControls();
+      selectSubmodule('1.1');
+      requestAnimationFrame(animateLoop);
+    });
   </script>
 </body>
 </html>
